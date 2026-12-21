@@ -38,9 +38,10 @@ class Study:
                 file.rename(file.with_suffix(".corrupt.json"))  # keep it, start fresh
         self.lines: list[dict] = data.get("lines", [])
         self.notes: dict[str, str] = data.get("notes", {})
+        self.evals: dict[str, str] = data.get("evals", {})   # 5-second engine evals
 
     def save(self) -> None:
-        write_json(self.file, {"lines": self.lines, "notes": self.notes})
+        write_json(self.file, {"lines": self.lines, "notes": self.notes, "evals": self.evals})
 
     # ---------- lines ----------
 
@@ -76,6 +77,13 @@ class Study:
     @staticmethod
     def _key(section: str, path: list[str]) -> str:
         return f"{section}|{' '.join(path)}"
+
+    def eval_of(self, section: str, path: list[str]) -> str:
+        return self.evals.get(self._key(section, path), "")
+
+    def set_eval(self, section: str, path: list[str], text: str) -> None:
+        self.evals[self._key(section, path)] = text
+        self.save()
 
     def note(self, section: str, path: list[str]) -> str:
         return self.notes.get(self._key(section, path), "")

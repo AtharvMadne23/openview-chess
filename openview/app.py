@@ -26,6 +26,7 @@ from .paths import app_dir, user_data_dir
 from .study import Study, write_json
 
 LOSING_CP = 150   # a saved line is "losing" when the side that left the book is this far behind
+EVAL_SECONDS = 5  # your analysis shows the engine's eval once it has thought this long
 
 
 def _line_payload(line: Line) -> dict:
@@ -57,6 +58,10 @@ class Api:
         self._engine_on = True
         self._engine_status = {"state": "starting", "name": "", "message": ""}
         self._latest: tuple[str, list[Line]] = ("", [])
+        # Evals of your analysis positions, (section id, path) -> "+0.35". Saved positions
+        # also go to the study file; the rest are dropped with the exploration on close.
+        self._evals: dict[tuple[str, tuple[str, ...]], str] = {}
+        self._eval_timer: threading.Timer | None = None
         self._forget_unsaved()
         self._open_initial_section()
 
@@ -295,6 +300,10 @@ class Api:
                  (cp is not None and cp * sign <= -LOSING_CP)
         # The line joins the Variations list; the book's main line stays as it is.
         self._study().save_line(self._section.id, path, branch, losing, text)
+        for i in range(branch + 1, len(path) + 1):
+            found = self._evals.get((self._section.id, tuple(path[:i])))
+            if found:
+                self._study().set_eval(self._section.id, path[:i], found)
 
     def _evaluate(self, path: list[str]) -> tuple[int | None, int | None, str]:
         """Engine score of the position, from White's side: (centipawns, mate, text)."""
@@ -356,7 +365,8 @@ class Api:
                     "self" if study.is_saved(section.id, sub) else "explore")
                 move = chess.Move.from_uci(moves[i])
                 out.append({"san": replay.san(move), "nag": node.get("nag", "") if node else "",
-                            "kind": kind, "path": sub, "index": i, "current": sub == path})
+                            "kind": kind, "path": sub, "index": i, "current": sub == path,
+                            "eval": "" if node else self._eval_for(sub)})
                 replay.push(move)
             return out
 
@@ -396,6 +406,7 @@ class Api:
             "explanation": self._explanation(path),
             "self": self._self_state(path),
             "branchStart": section.branch if section.book.variation_sections else 0,
+            "evalPending": bool(self._eval_timer) and self._engine_on,
             "enteredLine": self.__dict__.pop("_entered_line", False),
             "noteEnabled": noted,
             "note": study.note(section.id, path) if noted else "",
@@ -514,15 +525,45 @@ class Api:
         self._engine_on = bool(on)
         if self._live:
             if self._engine_on:
-                self._live.start(self._board())
+                with self._lock:
+                    self._position_changed()      # restarts the search and the eval timer
             else:
+                if self._eval_timer:
+                    self._eval_timer.cancel()
+                    self._eval_timer = None
                 self._live.stop()
         return self.engine_status()
 
     def _position_changed(self) -> None:
         self._remember()
+        if self._eval_timer:
+            self._eval_timer.cancel()
+            self._eval_timer = None
         if self._live and self._engine_on:
-            self._live.start(self._board())
+            board = self._board()
+            self._live.start(board)
+            path = list(self._pos)
+            if path and not self._in_book(path) and not self._eval_for(path):
+                self._eval_timer = threading.Timer(
+                    EVAL_SECONDS, self._capture_eval, (self._section, path, board.fen()))
+                self._eval_timer.daemon = True
+                self._eval_timer.start()
+
+    def _eval_for(self, path: list[str]) -> str:
+        section = self._section
+        return self._evals.get((section.id, tuple(path))) or             self._study().eval_of(section.id, path)
+
+    def _capture_eval(self, section, path: list[str], fen: str) -> None:
+        """EVAL_SECONDS after arriving on an analysis position: keep the engine's eval."""
+        with self._lock:
+            latest_fen, lines = self._latest
+            if section is not self._section or self._pos != path or latest_fen != fen or not lines:
+                return
+            text = lines[0].score_text()
+            self._evals[(section.id, tuple(path))] = text
+            if self._study().is_saved(section.id, path):
+                self._study().set_eval(section.id, path, text)
+        self._push("onEval", {"path": path, "eval": text})
 
     def _on_lines(self, board: chess.Board, lines: list[Line]) -> None:
         self._latest = (board.fen(), lines)
@@ -550,6 +591,8 @@ class Api:
                 pass  # window closing
 
     def _shutdown(self) -> None:
+        if self._eval_timer:
+            self._eval_timer.cancel()
         self._remember()
         self._forget_unsaved()
         if self._live:

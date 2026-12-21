@@ -247,3 +247,9 @@ body.drilling #evalbar { visibility: hidden; }
 /* a named line (another section) leaving this position */
 .var .tag.line { background: rgba(127,166,80,.14); color: #b9d68f; border: 1px solid rgba(127,166,80,.35);
   max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 5-second engine eval beside your analysis moves */
+#moves .mv .ev { margin-left: auto; font: 600 11px var(--mono); font-style: normal;
+  padding: 0 5px; border-radius: 3px; background: #e8e8e8; color: #222; }
+#moves .mv .ev.black { background: #1a1a1a; color: #ddd; border: 1px solid #444; }
+#moves .mv .ev.pending { background: none; color: var(--muted); border: none; }

@@ -13,7 +13,7 @@ let activeSideTab = "main";
 let lastLineKey = null;      // the line shown in the Main line tab, to notice when it changes
 
 // Called from Python.
-window.ov = { onEngine, onEngineStatus };
+window.ov = { onEngine, onEngineStatus, onEval };
 
 window.addEventListener("pywebviewready", init);
 
@@ -238,6 +238,19 @@ function moveGrid(moves, start) {
     if (i % 2 === 0) grid.append(el("div", "num", `${i / 2 + 1}.`));
     else if (k === 0) grid.append(el("div", "num", `${(i + 1) / 2}...`), el("div", "gap"));
     const mv = el("div", "mv " + m.kind + (m.current ? " current" : ""), m.san + (m.nag || ""));
+    // Your analysis: Stockfish's eval once it has looked at the position for 5 seconds.
+    if (m.kind !== "book") {
+      if (m.eval) {
+        const white = !m.eval.startsWith("-") && !m.eval.startsWith("#-");
+        const ev = el("span", "ev" + (white ? "" : " black"), m.eval);
+        ev.title = "Stockfish after 5 seconds (from White's side)";
+        mv.append(ev);
+      } else if (m.current && state.evalPending) {
+        const ev = el("span", "ev pending", "…");
+        ev.title = "Stockfish is thinking (5 seconds)";
+        mv.append(ev);
+      }
+    }
     if (m.fork) {
       const icon = forkIcon();
       icon.title = "You've explored from this position";
@@ -401,6 +414,15 @@ function onEngineStatus(st) {
   $("engine-on").checked = st.on;
   if (st.state === "error") setLinesNote("Engine failed to start: " + st.message);
   else if (!st.on) setLinesNote("Engine off");
+}
+
+// An analysis position's 5-second eval is ready: redraw the move list with it.
+async function onEval() {
+  if (drill) return;
+  const s = await api.get_state();
+  if (!state || s.fen !== state.fen || s.section !== state.section) return;   // moved on
+  state = s;
+  renderMoves();
 }
 
 function onEngine(p) {
