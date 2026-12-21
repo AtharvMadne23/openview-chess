@@ -50,7 +50,11 @@ button:disabled { cursor: default; opacity: .5; }
 #section-tabs .chap-open { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 3px;
   border-radius: 19px; background: #202226; border: 1px solid var(--line); flex: none; }
 #section-tabs .chap-open .chap { cursor: default; }
-#section-tabs .tab.sub { padding: 3px 12px; font-size: 13px; }
+#section-tabs .tab.sub { padding: 3px 12px; font-size: 13px; flex: none; }
+/* an opening whose variations are showing: they sit with it in a nested pill */
+#section-tabs .var-open { display: flex; align-items: center; gap: 4px; padding: 2px 3px 2px 2px;
+  border-radius: 17px; background: #2a2d33; border: 1px solid var(--line); flex: none; }
+#section-tabs .tab.sub.active .count { color: #111; }
 .tabs-arrow { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%;
   display: grid; place-items: center; }
 .tabs-arrow svg, .nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor;
@@ -246,6 +250,8 @@ body.drilling #evalbar { visibility: hidden; }
 
 /* a named line (another section) leaving this position */
 .var .tag.line { background: rgba(127,166,80,.14); color: #b9d68f; border: 1px solid rgba(127,166,80,.35);
+  max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.var .tag.variation { background: rgba(230,143,0,.14); color: #f0b54a; border: 1px solid rgba(230,143,0,.45);
   max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 5-second engine eval beside your analysis moves */

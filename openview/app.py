@@ -506,6 +506,11 @@ class Api:
             out.append({"uci": uci, "san": board.san(chess.Move.from_uci(uci)),
                         "kind": "line", "main": False, "section": first.id, "name": name,
                         "count": len(group)})
+        # moves where a named variation (another section) begins: shown with a V arrow
+        for v in out:
+            entered = section.book.entering(path + [v["uci"]], section)
+            if entered:
+                v["enters"] = {"section": entered.id, "name": entered.title}
         through = [l for l in study.lines_through(section.id, path) if len(l["path"]) > len(path)]
         for l in through:
             uci = l["path"][len(path)]

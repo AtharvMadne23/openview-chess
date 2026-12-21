@@ -1,7 +1,7 @@
 # The OpenView course format (`.ovbook`, version 2)
 
 Every course the app reads, whatever it was made from (a scanned book, a Lichess study, a
-PGN), is one `.ovbook` file in this format. Converters in `tools/convert/` build a course in
+PGN), is one `.ovbook` file in this format. Converters (in the separate OpenView Chess Workshop folder, `tools/convert/`) build a course in
 whatever shape suits them and then pass it through `ovbook.finalize()` (in
 `tools/convert/ovbook.py`), which puts it in this exact form, works out each section's start,
 and checks every move. The app refuses any other version.

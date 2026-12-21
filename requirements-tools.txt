@@ -1,6 +1,0 @@
-# Book conversion tools only (tools/convert): reading and OCR of scanned PDFs.
-# The app itself never reads PDFs.
--r requirements.txt
-pymupdf>=1.24
-# OCR also needs the Tesseract program (not a Python package):
-#   winget install UB-Mannheim.TesseractOCR

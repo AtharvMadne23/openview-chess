@@ -84,11 +84,7 @@ function renderTabs() {
     if (!(inside && many)) { bar.append(chip); continue; }
     const group = el("div", "chap-open");
     group.append(chip);
-    for (const s of ch.sections) {
-      const t = el("button", "tab sub" + (s.id === state.section ? " active" : ""), s.title);
-      t.onclick = () => openSection(book.id, s.id);
-      group.append(t);
-    }
+    appendBranch(group, book, ch, null);
     bar.append(group);
   }
   requestAnimationFrame(() => {
@@ -104,6 +100,36 @@ function renderTabs() {
     }
     updateTabScroll();
   });
+}
+
+// A chapter's sections as a tree: an opening, then its variations (which can have their
+// own). Only the branch you're in opens up, the way the open chapter does.
+function appendBranch(into, book, ch, parentId) {
+  const kids = (id) => ch.sections.filter((s) => (s.parent || null) === id);
+  const below = (id) => kids(id).reduce((n, s) => n + 1 + below(s.id), 0);
+  const ancestors = new Set();
+  for (let id = state.section; id; ) {
+    ancestors.add(id);
+    id = (ch.sections.find((s) => s.id === id) || {}).parent;
+  }
+  for (const s of kids(parentId)) {
+    const n = below(s.id);
+    const t = el("button", "tab sub" + (s.id === state.section ? " active" : "") + (n ? " has-vars" : ""));
+    t.append(document.createTextNode(s.title));
+    if (n) {
+      t.append(el("span", "count", `(${n})`));
+      t.title = `${s.title}: ${n} variation${n > 1 ? "s" : ""}`;
+    }
+    t.onclick = () => openSection(book.id, s.id);
+    if (n && ancestors.has(s.id)) {
+      const open = el("div", "var-open");
+      open.append(t);
+      appendBranch(open, book, ch, s.id);
+      into.append(open);
+    } else {
+      into.append(t);
+    }
+  }
 }
 
 // Arrow buttons either side of the section bar, shown only when it overflows.
@@ -340,8 +366,13 @@ function renderVariations() {
     const row = el("div", "var" + (v.kind === "self" ? " self" : "") + (v.losing ? " losing" : ""));
     row.append(el("span", "san", prefix + v.san + (v.nag || "")));
     if (v.main) row.append(el("span", "tag main", "main line"));
-    else if (v.kind === "book") row.append(el("span", "tag", "book"));
-    else if (v.kind === "line") {
+    else if (v.kind === "book" && !v.enters) row.append(el("span", "tag", "book"));
+    if (v.enters) {
+      const tag = el("span", "tag variation", "V " + v.enters.name);
+      tag.title = `${prefix}${v.san} begins "${v.enters.name}"`;
+      row.append(tag);
+    }
+    else if (v.kind === "line" && !v.enters) {
       const tag = el("span", "tag line", v.name + (v.count > 1 ? ` (${v.count})` : ""));
       tag.title = `Continue in "${v.name}"`;
       row.append(tag);
@@ -471,14 +502,26 @@ function setShapes(shapes) {
 
 // The book's next main-line move, as a solid green arrow, when the board is on the main line.
 // (Stockfish's suggestions are pale: the line being studied isn't always the engine's best.)
+// Moves that begin a named variation (another section of the book) get a yellow arrow with a
+// V in its head; when that move is the main line's, the green arrow carries the V instead.
 function mainArrow() {
   if (!state || drill) return [];
   const line = state.mainLine, ply = state.ply;
   const onLine = ply === 0 ? line.length > 0 : line[ply - 1] && line[ply - 1].current;
   const next = onLine && line[ply];
-  if (!next) return [];
-  const uci = next.path.at(-1);
-  return [{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: "green" }];
+  const mainUci = next ? next.path.at(-1) : null;
+  const V = { text: "V", fill: "#e68f00" };
+  const shapes = [];
+  for (const v of state.variations || []) {
+    if (!v.enters || v.uci === mainUci) continue;
+    shapes.push({ orig: v.uci.slice(0, 2), dest: v.uci.slice(2, 4), brush: "yellow", label: V });
+  }
+  if (mainUci) {
+    const entering = (state.variations || []).some((v) => v.uci === mainUci && v.enters);
+    shapes.push({ orig: mainUci.slice(0, 2), dest: mainUci.slice(2, 4), brush: "green",
+                  ...(entering ? { label: V } : {}) });
+  }
+  return shapes;
 }
 
 function onEngine(p) {

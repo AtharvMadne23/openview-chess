@@ -57,55 +57,10 @@ the program.
 
 Books live in `books\` as `.ovbook` files: one standard format for every course, whatever it
 was made from (chapters, sections, and a move tree per section with the text attached to
-positions). It's described in [docs/ovbook-format.md](docs/ovbook-format.md); every converter
-ends by passing its result through `tools/convert/ovbook.py`, which checks it. The app reads
+positions). It is described in [docs/ovbook-format.md](docs/ovbook-format.md). The app reads
 the files as they are; it never reads PDFs. **Books aren't included in this repository**: they're the content of published,
 copyrighted books and courses, so they're shared separately. Put the `.ovbook` files you
-receive into `books\`, or make your own with the tools below.
-
-There are two ways to make one:
-
-**From a Lichess study** (one study chapter per section):
-
-```powershell
-python tools/convert/pgn_to_book.py books_src/<book>/book.json books/<book>.ovbook
-```
-
-`book.json` names the study's PGN export (`https://lichess.org/api/study/<id>.pgn`) and
-groups its chapters into book chapters. Moves mentioned in the comments become links.
-
-**From a printed book**, written out as `.ovsrc` sources (a PGN-like format that accepts the
-book's own descriptive notation, such as `P-K4` or `KtxP`, as well as modern notation):
-
-```powershell
-python tools/convert/compile_book.py books_src/<book> books/<book>.ovbook
-```
-
-The compiler checks every move for legality and reports ambiguous or misplaced moves with the
-file and line. See the top of `compile_book.py` for the source format.
-
-**Reading a scanned book.** `ocr_pdf.py` turns a scanned PDF into one text file per page with
-[Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) (`winget install
-UB-Mannheim.TesseractOCR`, plus `pip install -r requirements-tools.txt`):
-
-```powershell
-python tools/convert/ocr_pdf.py <book.pdf> work/<book>/ocr_tess
-```
-
-`check_moves.py` then tests every move sequence in that text on a board, without the app, and
-lists what needs a look at the scan: moves that fit no legal move or several, OCR slips it had
-to repair, sequences that could start from more than one position, `!`/`?` annotations, and
-a "ch" on a move that doesn't give check (often a misread digit that is still legal):
-
-```powershell
-python tools/convert/check_moves.py work/<book>/ocr_tess 71 90 --only-problems
-python tools/convert/check_moves.py --line "1 P-K4, P-QB4; 2 Kt-KB3, P-Q3"
-```
-
-Give `--book books/<book>.ovbook` (or `--from "<moves>"`) so sequences can start from positions
-already converted. `render_pages.py` renders pages as images for checking.
-
-Only convert books you own, for your own use.
+receive into `books\`.
 
 ## Project layout
 
@@ -115,8 +70,6 @@ Start OpenView.bat   start the app without a console window
 OpenView.py          the app's entry point
 openview/            Python side: the window, position model, books, engine, saved study
 ui/                  the web UI (chessground board, panels, memorization mode)
-tools/convert/       book converters (PGN study, .ovsrc compiler, OCR helpers)
-tools/*.py           engine smoke test and a UI self-test (uses a temporary profile)
 engine/              stockfish.exe goes here (setup downloads it)
 books/               put .ovbook files here
 ```

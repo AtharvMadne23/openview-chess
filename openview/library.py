@@ -68,6 +68,10 @@ class Section:
             self._main = self.main_continuation([])
         return list(self._main)
 
+    def start_path(self) -> list[str]:
+        """The moves to the position the section is about (its named opening begins here)."""
+        return self.main_line()[:self.start]
+
 
 class Book:
     def __init__(self, data: dict, file: Path):
@@ -75,7 +79,7 @@ class Book:
             raise ValueError(f"{file.name} is not an OpenView book")
         if data.get("version") != FORMAT_VERSION:
             raise ValueError(f"{file.name} is format version {data.get('version')}, this app "
-                             f"reads version {FORMAT_VERSION}: rebuild it with tools/convert")
+                             f"reads version {FORMAT_VERSION}: rebuild it with the book tools")
         self.file = file
         self.id = data["id"]
         self.title = data["title"]
@@ -93,6 +97,32 @@ class Book:
                 chapter["sections"].append(section)
                 self.sections[section.id] = section
             self.chapters.append(chapter)
+        self.parent: dict[str, str | None] = {}
+        for ch in self.chapters:
+            self._nest(ch["sections"])
+
+    def _nest(self, sections: list[Section]) -> None:
+        """Each section's parent in its chapter: the earlier section whose starting position
+        comes last on the way to its own. (The book introduces an opening before its
+        variations.) A section with no moves heads a chapter only when it comes first."""
+        for i, s in enumerate(sections):
+            mine, best = s.start_path(), None
+            for j, t in enumerate(sections[:i]):
+                theirs = t.start_path()
+                if mine[:len(theirs)] != theirs or (not theirs and j != 0):
+                    continue
+                if best is None or len(theirs) >= len(best[1]):   # a tie: the nearer one
+                    best = (t, theirs)
+            self.parent[s.id] = best[0].id if best else None
+
+    def entering(self, path: list[str], exclude: "Section") -> "Section | None":
+        """The other section whose named opening begins exactly at `path`, if any."""
+        if not path:
+            return None
+        for s in self.sections.values():
+            if s is not exclude and s.start and s.start_path() == path:
+                return s
+        return None
 
     def lines_from(self, path: list[str], exclude: "Section") -> list[tuple[str, list["Section"]]]:
         """Other sections whose main line passes through `path`, grouped by their next move."""
@@ -118,7 +148,8 @@ class Book:
         return {
             "id": self.id, "title": self.title, "author": self.author, "year": self.year,
             "chapters": [{"id": c["id"], "title": c["title"], "subtitle": c["subtitle"],
-                          "sections": [{"id": s.id, "title": s.title} for s in c["sections"]]}
+                          "sections": [{"id": s.id, "title": s.title, "parent": self.parent.get(s.id)}
+                                       for s in c["sections"]]}
                          for c in self.chapters],
         }
 
