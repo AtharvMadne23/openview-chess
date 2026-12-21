@@ -10,6 +10,7 @@ let library = [];
 let orientation = "white";
 let engineReady = false;
 let activeSideTab = "main";
+let lastLineKey = null;      // the line shown in the Main line tab, to notice when it changes
 
 // Called from Python.
 window.ov = { onEngine, onEngineStatus };
@@ -128,11 +129,11 @@ function render(s) {
   renderExplanation();
   renderMoves();
   renderVariations();
-  // Arriving on a named line (opening it at its branch point, or moving into it) shows
-  // the Variations tab, where the lines leaving this position are listed.
-  if (s.enteredLine || (sectionChanged && s.branchStart > 0 && s.ply === s.branchStart)) {
-    showSideTab("vars");
-  }
+  // Switching to another line (a section in the top bar, a variation in the side panel, or
+  // a move on the board that goes into one) brings the Main line tab back to show it.
+  const lineKey = s.section + "|" + s.mainLine.map((m) => m.path.at(-1)).join(" ");
+  if (lastLineKey !== null && lineKey !== lastLineKey) showSideTab("main");
+  lastLineKey = lineKey;
   renderSelfButton();
   renderNotes();
   $("drill-btn").disabled = !s.mainLine.length;
