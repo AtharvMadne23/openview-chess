@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Your own data: saved lines, notes, session
+userdata/
+
+# Stockfish (over GitHub's 100 MB limit); download it into engine/
+engine/stockfish.exe
+engine/*.exe
+
+# Copyrighted book content: converted books, their sources and conversion work files
+books/*.ovbook
+books_src/
+work/
+
+# Local tool settings
+.claude/
+
+# Written by setup: which Python to start the app with
+.pythonw

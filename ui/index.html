@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenView Chess</title>
+  <link rel="stylesheet" href="vendor/chessground/chessground.base.css">
+  <link rel="stylesheet" href="vendor/chessground/chessground.brown.css">
+  <link rel="stylesheet" href="vendor/chessground/chessground.cburnett.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <span id="brand">OpenView</span>
+    <div id="book-tabs" class="tabs"></div>
+  </header>
+  <nav id="section-bar">
+    <button id="tabs-left" class="tabs-arrow" title="Scroll left" hidden>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="section-tabs" class="tabs"></div>
+    <button id="tabs-right" class="tabs-arrow" title="Scroll right" hidden>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+
+  <main id="app">
+    <section id="explain" class="panel">
+      <header>
+        <span id="heading" class="title"></span>
+        <span id="page-ref" class="badge" hidden></span>
+      </header>
+      <div id="explain-body"></div>
+      <div id="notes">
+        <div class="notes-head">Your notes <span id="notes-hint" class="muted"></span></div>
+        <textarea id="note" placeholder="Save this position to add notes here." disabled></textarea>
+      </div>
+    </section>
+
+    <section id="center">
+      <div id="board-area">
+        <div id="flash"></div>
+        <div id="evalbar" title="Engine evaluation">
+          <div id="evalfill"></div>
+          <span id="evaltext"></span>
+        </div>
+        <div id="board"></div>
+      </div>
+      <div id="controls">
+        <div class="navs">
+          <button id="first" class="nav" title="Start (Home)">
+            <svg viewBox="0 0 24 24"><path d="M17 5.5L10.5 12l6.5 6.5M7 5v14"/></svg></button>
+          <button id="prev" class="nav" title="Back (←)">
+            <svg viewBox="0 0 24 24"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg></button>
+          <button id="next" class="nav" title="Forward (→)">
+            <svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></button>
+          <button id="last" class="nav" title="End (End)">
+            <svg viewBox="0 0 24 24"><path d="M7 5.5l6.5 6.5L7 18.5M17 5v14"/></svg></button>
+        </div>
+        <button id="flip" title="Flip board (F)">Flip</button>
+        <span class="spacer"></span>
+        <button id="drill-btn" class="drill" title="Practise this section's main line from memory">Memorization mode</button>
+        <button id="self-btn" class="self idle" disabled>Self-analysis</button>
+      </div>
+      <div id="status"></div>
+    </section>
+
+    <section id="side">
+      <div id="engine-panel" class="panel">
+        <header>
+          <span class="title">Engine</span>
+          <span id="engine-name" class="muted">starting…</span>
+          <label class="toggle"><input type="checkbox" id="engine-on" checked> On</label>
+        </header>
+        <div id="lines"></div>
+      </div>
+      <div id="drill-panel" class="panel" hidden>
+        <header>
+          <span class="title">Memorization</span>
+          <span id="drill-mode" class="muted"></span>
+        </header>
+        <div id="drill-body">
+          <div id="drill-progress"><div id="drill-bar"></div></div>
+          <div id="drill-count" class="muted"></div>
+          <div id="drill-msg"></div>
+          <div id="drill-stats" class="muted"></div>
+          <div class="drill-actions">
+            <button id="drill-restart">Restart</button>
+            <button id="drill-exit">Exit</button>
+          </div>
+        </div>
+      </div>
+      <div id="study-panel" class="panel">
+        <header class="side-tabs">
+          <button id="tab-main" class="side-tab active">Main line</button>
+          <button id="tab-vars" class="side-tab">Variations <span id="var-count" class="count"></span></button>
+        </header>
+        <div id="moves" class="tab-body"></div>
+        <div id="vars" class="tab-body" hidden></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+  <div id="drill-picker" hidden>
+    <div class="picker-inner">
+      <div class="picker-title">Memorization mode</div>
+      <div id="picker-sub" class="picker-sub"></div>
+      <div class="picker-options">
+        <button id="pick-side" class="pick">
+          <span class="pick-icon" id="pick-side-icon"></span>
+          <span class="pick-name" id="pick-side-name"></span>
+          <span class="pick-desc" id="pick-side-desc"></span>
+        </button>
+        <button id="pick-both" class="pick">
+          <span class="pick-icon both"><i class="w"></i><i class="b"></i></span>
+          <span class="pick-name">Both colors</span>
+          <span class="pick-desc">Play every move of the line yourself, for both sides. A mistake sends you back 4 moves.</span>
+        </button>
+      </div>
+      <button id="pick-cancel" class="pick-cancel">Cancel (Esc)</button>
+    </div>
+  </div>
+
+  <script src="vendor/chessground/chessground.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
