@@ -1,0 +1,49 @@
+{
+  "id": "fine-ideas",
+  "title": "The Ideas Behind the Chess Openings",
+  "author": "Reuben Fine",
+  "year": 1948,
+  "page_offset": 6,
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Chapter I",
+      "subtitle": "General Principles",
+      "sections": [
+        "ch1-general-principles.ovsrc"
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter II",
+      "subtitle": "King Pawn Openings, Part I: 1.e4 e5",
+      "sections": [
+        "ch2-00-intro.ovsrc",
+        "ch2-01-center-game.ovsrc",
+        "ch2-02-scotch-game.ovsrc",
+        "ch2-03-giuoco-piano.ovsrc",
+        "ch2-04-two-knights.ovsrc",
+        "ch2-05-max-lange.ovsrc",
+        "ch2-06-ruy-lopez-older.ovsrc",
+        "ch2-07-ruy-lopez-closed.ovsrc",
+        "ch2-08-ruy-lopez-open.ovsrc",
+        "ch2-09-steinitz-deferred.ovsrc",
+        "ch2-10-ruy-lopez-exchange.ovsrc",
+        "ch2-11-four-knights.ovsrc",
+        "ch2-12-three-knights.ovsrc",
+        "ch2-13-philidor.ovsrc",
+        "ch2-14-petroff.ovsrc",
+        "ch2-15-counter-gambits.ovsrc",
+        "ch2-16-ponziani.ovsrc",
+        "ch2-17-bishops-opening.ovsrc",
+        "ch2-18-vienna.ovsrc",
+        "ch2-19-recapitulation.ovsrc",
+        "ch2-20-the-gambits.ovsrc",
+        "ch2-21-kings-gambit.ovsrc",
+        "ch2-22-danish-gambit.ovsrc",
+        "ch2-23-vienna-scotch-gambits.ovsrc",
+        "ch2-24-evans-gambit.ovsrc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+@id: ruy-lopez-open
+@title: Ruy Lopez: Open Defense
+@heading: Ruy Lopez, Morphy Defense: the counter-attack (5...Nxe4)
+@pages: 36-39
+
+{[p36]The counter-attack idea in Diagram No. 7 (the position after <<3 ... P-QR3; 4 B-R4, Kt-B3; 5 O-O>>) has recently returned to popularity after a long period of disfavor. Again the first few moves are forced.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 B-Kt5 P-QR3 4 B-R4 Kt-B3 5 O-O KtxP
+  ( 5 ... B-B4 {[p39]The only other alternative for Black on his 5th move (Diagram No. 7) is the attempt to get the Bishop out to c5 immediately, but this allows White too strong a center: <<5 ... B-B4; 6 P-B3, B-R2; 7 P-Q4, KtxKP; 8 R-K1!, P-B4; 9 QKt-Q2, O-O; 10 KtxKt, PxKt; 11 B-KKt5, Q-K1; 12 RxP>> and White should win.}
+    6 P-B3 B-R2 7 P-Q4 KtxKP 8 R-K1! P-B4 9 QKt-Q2 O-O 10 KtxKt PxKt 11 B-KKt5 Q-K1
+    12 RxP {And White should win.} )
+6 P-Q4
+  ( 6 R-K1 {[p39]One idea well worth remembering is that in all cases where White does not advance the d-pawn and c-pawn in time his prospects for an advantage are doomed by the exchange of his light-squared Bishop. E.g., <<6 R-K1>> (after <<~5 ... KtxP>> from Diagram No. 7), <<6 ... Kt-B4; 7 BxKt, QPxB; 8 P-Q4, Kt-K3; 9 KtxP, B-K2>> etc. with complete equality.}
+    6 ... Kt-B4 7 BxKt QPxB 8 P-Q4 Kt-K3 9 KtxP B-K2 )
+6 ... P-QKt4 7 B-Kt3 P-Q4
+8 PxP
+  ( 8 P-QR4 {[p38]There is no way for either side to strengthen the play before the ninth move. E.g., in the main line <<8 P-QR4>> (instead of <<~8 PxP>>), which is strong if Black replies <<8 ... R-QKt1; 9 axb5, RPxP>>, yielding the open a-file, is refuted by <<8 ... QKtxP!; 9 KtxKt, PxKt; 10 PxP, B-QB4!; 11 P-QB3, O-O; 12 BPxP, B-Kt3>> with an even game.}
+    8 ... QKtxP!
+      ( 8 ... R-QKt1 9 axb5 RPxP )
+    9 KtxKt PxKt 10 PxP B-QB4! 11 P-QB3 O-O
+    12 BPxP B-Kt3 {With an even game.} )
+8 ... B-K3 9 P-B3
+9 ... B-K2 {[D9][p36]Here the leading ideas have been: For White, preservation of the light-squared Bishop and securing a strong Pawn at e5; for Black, maintenance of the Knight at e4 and securing a strong Pawn at d5, adequate development of the dark-squared Bishop without cramping the other pieces.
+
+The ideas here are relatively easier than in the other variation, but the tactical execution is more complicated.
+
+First of all we notice that the position has a number of striking features: Black has not yet completed his development, and some of his pieces, particularly the Knight on c6 and the light-squared Bishop, are or may turn out to be in vulnerable spots. Further, White has a majority of Pawns on the Kingside, Black on the Queenside.
+
+Essentially, the long-range plans for both sides boil down to two vital points:
+
+1. White will try to utilize the rather loose position of the Black pieces to secure a Kingside attack or a permanent bind on the Queenside. (Such a bind is usually brought about by playing Nd4, when Black exchanges ...Nxd4, cxd4, opening the c-file and leaving Black with a backward Pawn (the c-pawn) on an open file.)
+
+2. Black will try to get his Knight on c6 out of the way and start his Pawns rolling.}
+10 QKt-Q2 {[p36]The lines which begin with <<10 QKt-Q2>> are chiefly designed to secure a bind on the Queenside, though attacking possibilities are not entirely absent.}
+  ( 10 B-KB4 {[p37]Somewhat more promising for White are the lines which are based on the attack idea. Here there are five different continuations from Diagram No. 9, each with distinct opportunities and dangers. In all cases White is going to continue with Nd4 and an advance of Pawns on the Kingside at an early stage; the differences concern the details of preparation and execution.
+
+I. <<10 B-KB4>> defends the e-pawn, so that Nd4 can follow immediately. Black can defend by allowing White to carry out his plan and then breaking up the White center by ...f6! at the appropriate moment. A fascinating alternative is the counter-attack <<10 ... P-KKt4; 11 B-K3, P-KKt5!; 12 KKt-Q2, R-KKt1!>>, which has not been refuted despite its unprepossessing appearance.}
+    10 ... P-KKt4 11 B-K3 P-KKt5! 12 KKt-Q2 R-KKt1! )
+  ( 10 B-K3 {II. <<10 B-K3>> strengthens the point d4 (thus preventing a possible break ...d4) and envisages giving up a Pawn in the chief variation. After the normal <<10 ... O-O; 11 QKt-Q2>>, <<11 ... KtxKt>> is best (note that on ...Nc5, Bc2 is good here, in contrast to the position after <<~10 QKt-Q2, O-O; 11 Q-K2, Kt-B4>>, when Bc2? is refuted by ...d4!), [p38]when <<12 QxKt, Kt-R4; 13 B-B2>> carries out the chief ideas of both sides. Black's part in this drama has recently been reinforced: <<13 ... Kt-B5; 14 Q-Q3, P-Kt3; 15 B-R6, KtxKtP; 16 Q-K2, R-K1; 17 Kt-Q4, B-KB1!>> when the defense is more than adequate. Once more we see that strategical considerations cannot be divorced from tactics.}
+    10 ... O-O 11 QKt-Q2 KtxKt! 12 QxKt Kt-QR4 13 B-B2 Kt-B5 14 Q-Q3 P-Kt3 15 B-R6 KtxKtP 16 Q-K2 R-K1
+    17 Kt-Q4 B-KB1! )
+  ( 10 R-K1 {III. <<10 R-K1>> defends the e-pawn indirectly and thus again makes Nd4 next move possible. The idea would be irrefutable were it not for the fact that Black can turn the tables by a counter-sacrifice: <<10 ... O-O; 11 Kt-Q4, KtxKP!; 12 P-B3, B-Q3!; 13 PxKt, B-KKt5; 14 Q-Q2, Q-R5!>> and best analysis available says that the result should be a draw.}
+    10 ... O-O 11 Kt-Q4 KtxKP! 12 P-B3 B-Q3! 13 PxKt B-KKt5 14 Q-Q2 Q-R5! )
+  ( 10 Kt-Q4 {IV. <<10 Kt-Q4>> gives up the e-pawn at once for the attack. Black should accept and then has the choice of offering to return it with a slight positional plus (a counter which is peculiarly effective against an attacker) or of holding on for all he is worth, i.e., accepting a cramped position for the sake of a Pawn. The first is <<10 ... KtxKP; 11 P-B3, Kt-KB3!; 12 Q-K2, Kt-B5>>. The second is <<~10 ... KtxKP; 11 P-B3, Kt-B4; 12 B-B2, B-Q2; 13 P-QKt4, Kt-R5>>. Both lines are adequate; which one is chosen is up to the temperament and mood of the player.}
+    10 ... KtxKP 11 P-B3
+    11 ... Kt-KB3!
+      ( 11 ... Kt-B4 12 B-B2 B-Q2 13 P-QKt4 Kt-R5 )
+    12 Q-K2 Kt-B5 )
+  ( 10 P-QR4 {V. <<10 P-QR4>> prepares the sacrifice by weakening Black's Queenside. <<10 ... P-Kt5>> is forced, when <<11 Kt-Q4, KtxKP; 12 P-KB4>> yields a strong attack which is best met by returning the extra material: <<12 ... B-KKt5!; 13 Q-B2, P-QB4!; 14 PxKt, PxKt; 15 PxQP>>. It is worth mentioning that in a recent game it was shown that Black is by no means out of the woods here, so that the whole line may well be full of promise for White.}
+    10 ... P-Kt5 11 Kt-Q4 KtxKP 12 P-KB4 B-KKt5! 13 Q-B2 P-QB4! 14 PxKt PxKt 15 PxQP )
+10 ... O-O {After the normal <<10 ... O-O>> White's first thought is to get rid of the troublesome enemy Knight at e4: thus <<~11 Q-K2>> or <<~11 R-K1>> or <<~11 B-B2>>. On the first two Black can gain a tempo by <<~11 ... Kt-B4>>, for then if the Bishop moves, ...d4! compels exchanges favorable for Black (they free his Queenside).}
+11 B-B2
+  ( 11 Q-K2 {After <<11 Q-K2, Kt-B4; 12 Kt-Q4>> prevents ...c5 longest: <<12 ... KtxB!; 13 QKtxKt, Q-Q2; 14 KtxKt, QxKt; 15 B-K3>>, but Black still secures equality by advancing his Queenside. The point is that there is no *permanent* bind.}
+    11 ... Kt-B4 12 Kt-Q4 KtxB! 13 QKtxKt Q-Q2 14 KtxKt QxKt 15 B-K3 )
+  ( 11 R-K1 )
+11 ... P-B4 {[p37]On <<11 B-B2>>, Black cannot gain the tempo, so that <<~11 ... Kt-B4; 12 Kt-Q4!>> does force a favorable Pawn structure on the Queenside. But <<11 ... P-B4>> maintains the Knight (note that on <<~11 R-K1>> or <<~11 Q-K2>> this advance is bad because of the capture en passant).}
+  ( 11 ... Kt-B4 12 Kt-Q4! )
+12 Kt-Kt3
+  ( 12 Kt-Q4 {On <<12 Kt-Q4>>, <<12 ... Q-Q2>> is in order and if then <<13 P-KB4, QKtxKt; 14 PxKt, P-QB4!>>: the c-pawn should not be left backward.}
+    12 ... Q-Q2 13 P-KB4 QKtxKt 14 PxKt P-QB4! )
+12 ... Q-Q2 13 KKt-Q4 KtxKt
+14 KtxKt {On the alternative <<14 PxKt>> Black will soon force ...c5 under favorable circumstances.}
+  ( 14 PxKt )
+14 ... P-B4 15 Kt-K2 QR-Q1 16 Kt-B4 Q-B3 17 Q-R5 Bc8
+18 P-QR4 {Does exert some pressure on the Black Queenside Pawns, but in view of Black's excellent development the chances are about even.}
+
+@outro {[p39]Inferior alternatives for White prior to his fifth move are usually to be met by the early development of the Black dark-squared Bishop. When, as is common, White's move is poor because it does not threaten the center, Black develops satisfactorily and has a good center, so that his theoretical difficulties are as good as gone. One example should suffice: <<5 P-Q3, P-QKt4; 6 B-Kt3, B-B4; 7 B-K3, P-Q3; 8 QKt-Q2, B-K3>> and the game is already even.
+
+Poor continuations for Black are, of course, punished by the formation of a powerful Pawn center and the preparation of an attack. Numerous examples may be found above. What might be called "local" refutations are also found against specific mistakes. E.g., in the Worrall Attack, on a4, if Black replies ...b4 before castling, Qc4! is ruinous, while if he tries it after castling, a5! splits the Black Queenside Pawns.}

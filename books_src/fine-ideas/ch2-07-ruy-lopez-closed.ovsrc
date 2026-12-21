@@ -1,0 +1,76 @@
+@id: ruy-lopez-closed
+@title: Ruy Lopez: Closed Defense
+@heading: Ruy Lopez, Morphy Defense: the strong point system (5...Be7)
+@pages: 31-36
+
+{[p31]After <<3 ... P-QR3; 4 B-R4, Kt-B3!>> (it is always advisable to play energetically; alternatives will be discussed later); <<5 O-O>> the defender is again at the parting of the ways and has the usual two directions to choose from: strong point and counter-attack.
+
+While the strong point system is perfectly sound, it requires oodles of patience and knowledge of positional motifs. The immediate continuation for both sides is dictated by four considerations: a) development; b) holding the Pawns at e4 (e5 for Black); c) (for White only) avoiding the exchange of the light-squared Bishop; d) (for Black only) the advance of the c-pawn to c5 in order to free the [p32]Knight on a5. With this in mind, the moves are easy enough to understand.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 B-Kt5 P-QR3 4 B-R4 Kt-B3
+5 O-O {[D7][p34]Best defense for Black against the Ruy Lopez: the position after <<5 O-O>>.}
+5 ... B-K2
+6 R-K1
+  ( 6 Q-K2 {[p34]Since the Rook at e1 does nothing but defend the e-pawn, the idea of dispensing with the move suggests itself. The Worrall Attack is the most powerful effort to realize this idea: <<5 ... B-K2; 6 Q-K2>>. Soon the Rook will go to d1 and the Black center will be attacked at an earlier stage. The variations where White allows ...b5, ...Na5, ...c5, ...Qc7 are much the same as those with Re1. Important differences arise where White takes advantage of the fact that his Queen is aimed at the b-pawn and plays a4 at an early stage.}
+    6 ... P-QKt4 7 B-Kt3 P-Q3
+      ( 7 ... O-O {[p35]Since Black's game is not entirely satisfactory in either of the lines with <<~7 ... P-Q3>>, the sacrificial continuation <<7 ... O-O>> is worth consideration: if <<8 P-B3, P-Q4; 9 PxP, B-KKt5!>> strengthens Black's attack considerably.}
+        8 P-B3 P-Q4 9 PxP B-KKt5!
+        10 P-KR3
+          ( 10 PxKt {On <<10 PxKt, P-K5>>, the free maneuverability of Black's minor pieces is undoubtedly sufficient compensation for the Pawns.}
+            10 ... P-K5 )
+        10 ... BxKt 11 QxB P-K5 12 Q-K2 Kt-QR4 13 B-B2
+        13 ... QxP {With equality.} )
+    8 P-QR4 {Here White is motivated by the thought that he can open the a-file and exert continuous pressure on the Black b-pawn.}
+    8 ... R-QKt1
+      ( 8 ... B-Kt5 {[p35]To avoid such a crippling of his Pawn position Black should resort to the more energetic reply <<8 ... B-Kt5>> (instead of <<~8 ... R-QKt1>>); <<9 P-B3, O-O!>> because accepting the sacrifice with <<10 PxP, PxP; 11 RxR, QxR; 12 QxP?>> is refuted by <<12 ... Kt-R2>>, when White can at best draw.}
+        9 P-B3 O-O!
+        10 PxP
+          ( 10 R-Q1 {However, here too <<10 R-Q1>> is not easy for Black.} )
+        10 ... PxP 11 RxR QxR 12 QxP? Kt-R2 )
+    9 PxP PxP 10 P-B3 B-Kt5
+    11 R-Q1 {Note how the Queen move vacates a good square for the Rook and thus expedites White's set-up.}
+    11 ... O-O 12 P-Q4 R-R1 13 RxR QxR
+    14 P-Q5! {And the b-pawn is artificially isolated and weak.} )
+6 ... P-QKt4 7 B-Kt3 P-Q3
+  ( 7 ... O-O {[p34]The other is the Marshall sacrifice, which prefers quick and speculative development to a sound but cramped position: <<7 ... O-O>> (instead of <<~7 ... P-Q3>> in the main line); <<8 P-B3, P-Q4!; 9 PxP, KtxP; 10 KtxP, KtxKt; 11 RxKt, P-QB3!>> (Marshall's latest improvement) and White's game is none too easy.}
+    8 P-B3 P-Q4! 9 PxP KtxP 10 KtxP KtxKt 11 RxKt P-QB3! )
+8 P-B3 {Else the Bishop will be exchanged by ...Na5.}
+8 ... Kt-QR4
+  ( 8 ... O-O {[p33]There are two interesting alternatives for Black at an earlier stage. One involves setting up a majority of Pawns on the Queenside: <<8 ... O-O>> (instead of <<~8 ... Kt-QR4>> in the main line).}
+    9 P-Q4 B-Kt5 10 B-K3 PxP 11 PxP Kt-QR4 12 B-B2 Kt-B5 13 B-B1 P-B4 14 P-QKt3 Kt-QR4
+    15 QKt-Q2 Kt-B3 {[p34]With free play for the pieces, though Black has not equalized.} )
+9 B-B2 P-B4 10 P-Q4
+10 ... Q-B2 {[D8][p32]This will be referred to as the *main line*. So far, so good.
+
+Both sides have achieved their main objectives: White has a favorable Pawn phalanx in the center (Pawns at d4, e4 vs. Pawns at d6, e5), while Black has held his strong point and is battering White's d-pawn. For the further continuation, the new ideas which come into play are the following:
+
+1. White will pursue the task of bringing pressure to bear on Black's center, especially the center Pawns; he will try to maneuver his Knight to d5 or f5.
+
+2. In view of the fact that Black's position is still somewhat cramped, White will attempt to build up an attack against the Black King.
+
+3. Black first must concentrate on closing the center (i.e., compelling either dxe5 or d5). The effect will be the solidification of his strong point e5, which in turn frees his pieces for action elsewhere. Under no circumstances must he undertake any action before the center situation is clarified. This point is far more important for Black than for White because the defender is still striving for complete equality.
+
+4. Black's eventual counter-chances lie on the Queenside. He must never allow the Pawn position there to be blocked in such a way that he cannot secure an open file.}
+11 P-KR3 {The *crucial line* has been tried time and again: <<11 P-KR3>> (the pin is annoying in some cases).}
+  ( 11 QKt-Q2 {[p33]Improvements for White always involve keeping the center open. E.g., <<11 QKt-Q2>> (instead of <<~11 P-KR3>>), <<11 ... O-O; 12 Kt-B1, B-Kt5; 13 Kt-K3, BxKt; 14 QxB, BPxP; 15 PxP, PxP; 16 Kt-B5>> with a promising game.}
+    11 ... O-O
+      ( 11 ... Kt-B3 {Or here <<11 ... Kt-B3>> (instead of <<~11 ... O-O>>); <<12 P-QR4!, R-QKt1; 13 RPxP, RPxP; 14 PxKP, PxP; 15 Kt-B1, B-K3; 16 Kt-K3>> etc.}
+        12 P-QR4! R-QKt1 13 RPxP RPxP 14 PxKP PxP 15 Kt-B1 B-K3 16 Kt-K3 )
+    12 Kt-B1 B-Kt5 13 Kt-K3 BxKt 14 QxB BPxP 15 PxP PxP
+    16 Kt-B5 {With a promising game.} )
+11 ... O-O 12 QKt-Q2 Kt-B3
+  ( 12 ... BPxP {[p33]Improvements for Black may take various forms. Where White does not choose the strongest line, after the center is locked, he should continue with ...c4, ...Nb7, ...Nc5, ...a5, ...b4 etc. with play on the Queenside. Or if the a-file is opened, he should maneuver there. Another idea is to keep the c-file open, e.g., <<12 ... BPxP>> (instead of <<~12 ... Kt-B3>> in the crucial line); <<13 PxP, Kt-B3; 14 P-Q5, Kt-QKt5; 15 B-Kt1, P-QR4; 16 P-QR3>>.}
+    13 PxP Kt-B3 14 P-Q5 Kt-QKt5 15 B-Kt1 P-QR4
+    16 P-QR3 {Though here too White has a little the better of it, Black at any rate retains more play.} )
+13 P-Q5
+  ( 13 Kt-B1 {[p33]The other variations are elaborations, either for better or for worse, of this main one. The attempt to get the Knight to d5 or f5 without locking the center is unsound because Black can accept the Pawn: <<13 Kt-B1>> (instead of <<~13 P-Q5>>), <<13 ... BPxP; 14 PxP, PxP; 15 B-Kt5, P-KR3>>, etc.}
+    13 ... BPxP 14 PxP PxP 15 B-Kt5 P-KR3 )
+13 ... Kt-Q1
+14 P-QR4 R-Kt1
+  ( 14 ... P-Kt5 {[p33]On a4, Black *must avoid* ...b4 as long as possible. His best reply is usually ...Rb8, sometimes ...Bd7, or ...Ra7. An example of the bad effect of a premature ...b4 is <<14 ... P-Kt5>> (in the crucial line above, instead of <<~14 ... R-Kt1>>); <<15 Kt-B4, Kt-Kt2; 16 PxP, PxP; 17 P-QKt3>> with advantage to White.}
+    15 Kt-B4 Kt-Kt2 16 PxP PxP 17 P-QKt3 )
+15 P-B4! P-Kt5 16 Kt-B1 Kt-K1 17 P-Kt4 P-Kt3 18 Kt-Kt3 Kt-KKt2 19 K-R2 P-B3 20 R-KKt1 Kt-B2
+21 P-Kt3 R-Kt2 22 B-Q2 K-R1 23 Q-K2
+23 ... B-Q1 {[p32]This line confers a minimal advantage upon White, because [p33]Black has been deprived of his counter-chances on the Queenside. However, it is probable that the game is drawn with exact defense.}
+
+@outro {[p35]The Steinitz Defense Deferred and Fianchetto Defense likewise use the strong point idea; they will be considered below.}

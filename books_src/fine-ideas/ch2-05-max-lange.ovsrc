@@ -1,0 +1,15 @@
+@id: max-lange
+@title: Max Lange Attack
+@heading: Max Lange: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d4
+@pages: 26
+
+{[p26]Another gambit idea, this time by White. The main variation of the opening is important chiefly because it may arise by transposition from a number of others (e.g., from the Two Knights': <<1 P-K4, P-K4; 2 Kt-KB3, Kt-QB3; 3 B-B4, Kt-B3; 4 P-Q4, PxP; 5 O-O, B-B4; 6 P-K5, P-Q4>>, etc.).}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 B-B4 B-B4 4 O-O Kt-B3 5 P-Q4 PxP
+  ( 5 ... BxP {<<5 ... BxP>> is better, but, as mentioned, the position may arise from a different order of moves.} )
+6 P-K5 P-Q4 {A normal reaction.}
+7 PxKt PxB 8 R-K1ch B-K3 9 Kt-Kt5 Q-Q4 10 Kt-QB3 Q-B4 11 QKt-K4 O-O-O
+12 KtxQB PxKt 13 P-KKt4 Q-K4 14 PxP KR-Kt1
+15 B-R6 {Black can get the better of it with either <<15 ... B-Kt5!>> or <<~15 ... P-Q6!>>, when analysis indicates that Black's resources are greater than commonly seen.}
+15 ... B-Kt5! {White's attack is based on the exposed position of the Black bishop on c5 and later on his passed g-pawn; Black's counter-chances are based on an attack against the enemy King. Strategy is relatively unimportant here; it is purely a question of who can press his advantage home first. Interestingly the new move <<~15 ... B-Kt5!>> was discovered independently in Los Angeles and Budapest.}
+  ( 15 ... P-Q6! )

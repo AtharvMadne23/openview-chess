@@ -1,0 +1,48 @@
+@id: scotch-game
+@title: Scotch Game
+@heading: II. Scotch Game: 1.e4 e5 2.Nf3 Nc6 3.d4
+@pages: 16-19
+
+{[p16]Again a perfectly logical idea, for the strong point method (<<3 ... P-Q3>>) is once more inapplicable. Unfortunately, as in the previous case the counter-attack against the White e-pawn is quite effective.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 P-Q4 PxP
+  ( 3 ... P-Q3 )
+4 KtxP Kt-B3 {The first and most obvious counter-attack begins with <<3 ... PxP; 4 KtxP, Kt-B3>>. Then the normal line would run as follows.}
+  ( 4 ... B-B4 {[p17]A more subtle, and more promising, counter-attack is that which begins with <<4 ... B-B4>>.}
+    5 B-K3 Q-B3 6 P-QB3 KKt-K2 7 Kt-B2
+      ( 7 Q-Q2 {Attempts at improvement (based chiefly on the fact that Black's c7-pawn is temporarily undefended) are thus to be expected from White. Perhaps the most valuable is <<7 Q-Q2>>.}
+        7 ... P-Q4 8 Kt-Kt5 BxB 9 QxB O-O 10 Kt-Q2 PxP 11 KtxKP Q-K4
+        12 O-O-O {[p18]With fair opportunities for both sides. Note here that White cannot afford to take the proffered Pawns because his development is too backward. Other tries are much less likely to succeed.} )
+    7 ... BxB 8 KtxB O-O 9 B-K2
+    9 ... P-Q3 {He must work up to ...d5.}
+    10 O-O B-K3 11 Kt-Q2 P-Q4 {And Black's game is a trifle freer.}
+)
+5 Kt-QB3
+  ( 5 KtxKt {A more common variant is <<5 KtxKt>> (instead of <<~5 Kt-QB3>> in the main line).}
+    5 ... KtPxKt 6 P-K5 {To keep the Pawn in a central position anyhow and thus cramp Black's game.}
+    6 ... Q-K2 7 Q-K2 Kt-Q4
+    8 Kt-Q2 {But here Black can mobilize his forces quickly and attack the enemy e-pawn, thus securing a slight advantage. The same holds true if White tries to play e5 after adequate or inadequate preparation.} )
+5 ... B-Kt5
+6 KtxKt KtPxKt 7 B-Q3
+  ( 7 B-Q2! {[p17]White's attempts have ended in failure. In the above main line, we find that <<7 B-Q2!, O-O; 8 B-Q3, P-Q4; 9 P-B3!?>> was once tried to maintain the Pawn on e4, but after <<9 ... PxP; 10 KtxP, KtxKt; 11 PxKt, B-QB4!>> Black's game is excellent.}
+    7 ... O-O 8 B-Q3 P-Q4 9 P-B3!? PxP 10 KtxP KtxKt 11 PxKt B-QB4! {Black's game is excellent.} )
+7 ... P-Q4
+8 PxP PxP
+  ( 8 ... Q-K2ch! {A simplification of Black's problem in the main line is to be found with <<8 ... Q-K2ch!>> (instead of <<~8 ... PxP>>), for then <<9 Q-K2>> is forced, when the exchange of Queens and minor pieces leads to a drawn ending. It is worth remembering that in all such openings as the Scotch, where White hopes to engineer an attack against the enemy King, the exchange of Queens has the effect of a wet blanket.
+
+There are also other simplifications available for Black.}
+    9 Q-K2 )
+9 O-O O-O 10 B-KKt5 P-B3 11 Q-B3 B-K2 12 QR-K1 R-Kt1 13 Kt-Q1 R-K1 14 P-KR3
+14 ... B-K3 {[D3] The position reached is approximately even: White has somewhat more freedom for his pieces, which is counterbalanced by Black's stronger center Pawn. Consequently this is one of those cases where both sides have searched for improvements: White to strengthen his bind, Black to ease the defense.}
+
+@outro {[p18]There are several interesting features in the two openings just discussed which merit attention if one would like to penetrate beneath the surface.
+
+It cannot be maintained that White committed any theoretical error: his principal objective in all openings with 1.e4 e5 is to get rid of the enemy e-pawn and in both cases he proceeded to do so with exemplary dispatch. Yet Black equalizes faster than his opponent can set the pieces up. Is our theory wrong?
+
+No, we need not reject the lessons of logic and experience, if we bear in mind that it is always essential to strike a balance. Yes, White's major goal is to exchange the enemy e-pawn for his own d-pawn. Why? Because by doing so he sets up the Pawn structure in Diagram No. 1, where his plus is derived from the fact that the powerful e-pawn in the center yields him greater mobility. Thus the basic factor is not the abstract rigidity of merely having a foot soldier in the middle: it is, instead, the living fact that his total mobility is greater because of that Pawn.
+
+But mobility is, after all, a fragile weapon that must be handled with finesse. What if in the process of setting up the better Pawn there are such sacrifices of time and distortion of the careers of other pieces that Black is allowed to develop his men freely? Then the Pawn in the center loses its reason for being; White's advantage is dissipated. Most often White is so badly harassed that he is compelled to exchange his e-pawn for Black's d-pawn in turn, when it is all too clear that his alleged advantage rests on sand.
+
+We should not be blind to a more general conclusion which experience with these and other "old-fashioned" openings points to. There are valid rules in chess, but they must never be applied mechanically. In any given situation there are a number of questions to be considered; the complexity and the [p19]artistry of the game derive from our skill in balancing them to pick out the most significant at any given stage.
+
+Since d4 at a very early stage evidently leads to nothing of value for White because of Black counter-attacks, the lines where he postpones this advance until several pieces have been developed become so much more important. The two openings which follow, Giuoco Piano (and variants) and Ruy Lopez, are indeed the chief ones in this chapter because they hold out most hope of an advantage.}

@@ -1,0 +1,25 @@
+@id: three-knights
+@title: Three Knights' Game
+@heading: Three Knights' Game: 1.e4 e5 2.Nf3 Nc6 3.Nc3, or 1.e4 e5 2.Nf3 Nf6 3.Nc3
+@pages: 50-51
+
+{[p50]This is really a generic name to cover all the replies at Black's disposal other than the regular <<~3 ... Kt-B3>>.
+
+The most usual line in the first branch is <<3 ... B-Kt5>>, which has the advantage of avoiding the main lines of the [p51]Four Knights', a consideration which is chiefly of psychological value.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 Kt-B3 B-Kt5
+  ( 3 ... P-KKt3 {[p51]Alternatives to <<3 ... B-Kt5>>, other than the standard <<~3 ... Kt-KB3>>, give Black a cramped game, similar to Philidor's Defense.} )
+4 Kt-Q5 {Since Black's Bishop is exposed, the most natural reply is <<4 Kt-Q5>>, to continue with c3 and d4. But Black can counter with an immediate threat to White's center, so that White's plan cannot be realized.}
+  ( 4 B-Kt5 {More promising for White, if Black persists in avoiding the Four Knights', is <<4 B-Kt5>>, so that on <<4 ... KKt-K2>> (of course <<~4 ... Kt-B3>> is possible); <<5 P-Q4!, PxP; 6 KtxP>> gives him the better center position.}
+    4 ... KKt-K2 5 P-Q4! PxP 6 KtxP )
+4 ... Kt-B3! 5 B-B4!
+5 ... O-O {Compare the Rubinstein Defense to the Four Knights'.}
+6 P-B3 B-K2 {White has no time to build up a strong center because of his exposed e-pawn.}
+7 KtxKtch BxKt
+8 P-Q3 {[p51]<<8 P-Q3>> (instead of <<~8 P-Q4>>) is necessary.}
+  ( 8 P-Q4? {E.g., if <<7 KtxKtch, BxKt; 8 P-Q4?, PxP; 9 PxP, R-K1; 10 P-K5, P-Q3>> etc. with an excellent position.}
+    8 ... PxP 9 PxP R-K1 10 P-K5 P-Q3 )
+8 ... P-Q3 9 O-O
+9 ... B-K3 {And ...Be6 equalizes. Note that d4 may also be answered by ...exd4 followed by ...Bg4.}
+
+@outro {[p51]In the second branch, after <<1 P-K4, P-K4; 2 Kt-KB3, Kt-KB3; 3 Kt-B3, B-Kt5>>, Black is threatening to exchange White's valuable center Pawn, so that the line is far more effective. On the normal <<4 B-B4>> (or <<~4 KtxP, O-O; 5 B-K2, R-K1>> when White must return his booty), the simplest equalizing line is <<4 ... O-O; 5 P-Q3, P-B3!>> (to secure strong center Pawns); <<6 O-O, P-Q4; 7 B-Kt3, B-Kt5>> and Black's game is already wholly satisfactory.}

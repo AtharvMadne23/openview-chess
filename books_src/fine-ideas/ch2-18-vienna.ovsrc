@@ -1,0 +1,47 @@
+@id: vienna
+@title: Vienna Game
+@heading: Vienna Game: 1.e4 e5 2.Nc3
+@pages: 56-58
+
+{[p56]Again the road is left clear for the advance of the f-pawn: this explains why the Vienna Game, Bishop's Opening and King's Gambit Declined are so intimately connected.
+
+As usual, the most effective counter for Black is <<2 ... Kt-KB3>>, threatening ...d5. If he wishes to get the better of it, White must try either <<~3 P-B4>> or <<~3 B-B4>>; otherwise ...d5 (e.g., <<~3 P-KKt3, P-Q4>>) equalizes without any trouble.}
+
+1 P-K4 P-K4 2 Kt-QB3 Kt-KB3
+3 P-B4
+  ( 3 B-B4 {[p58]For White the chief alternative worth considering is <<3 B-B4>> (instead of <<~3 P-B4>>). True, ...d5 is thus prevented, but instead <<3 ... KtxP!>> liquidates the center satisfactorily: <<4 Q-R5!, Kt-Q3!; 5 B-Kt3, Kt-B3!; 6 Kt-Kt5, P-KKt3; 7 Q-B3, P-B4; 8 Q-Q5, Q-K2; 9 Nxc7+, K-Q1; 10 KtxR, P-Kt3; 11 P-Q3, B-QKt2>> and Black has a very strong attack, easily worth the exchange, e.g., <<12 P-KR4, P-B5!; 13 Q-B3, Kt-Q5; 14 Q-R3, B-KR3>> and so on.}
+    3 ... KtxP! 4 Q-R5! Kt-Q3! 5 B-Kt3 Kt-B3! 6 Kt-Kt5 P-KKt3 7 Q-B3 P-B4 8 Q-Q5 Q-K2
+    9 Nxc7+ K-Q1 10 KtxR P-Kt3 11 P-Q3 B-QKt2 12 P-KR4 P-B5! 13 Q-B3 Kt-Q5 14 Q-R3 B-KR3 )
+  ( 3 P-KKt3 3 ... P-Q4 )
+3 ... P-Q4!
+  ( 3 ... P-Q3? {On <<3 P-B4>>, the timid <<3 ... P-Q3?>> would be weak: it shuts in the dark-squared Bishop and permanently abandons the fight for equality in the center.} )
+4 BPxP {Instead <<3 ... P-Q4!>> is indicated and strong. Then the obvious <<4 BPxP>>...}
+  ( 4 P-Q3 {On Steinitz's <<4 P-Q3>>, played with a view to maintaining a Pawn in the center, <<4 ... PxBP!; 5 PxP, B-QKt5>> gives Black the freer game.}
+    4 ... PxBP! 5 PxP B-QKt5 )
+4 ... KtxP
+5 Kt-B3 {[D12][p56]From the diagram it can be seen that the central ideas are simple enough. White wishes to drive the Black Knight away (preferably by d3) and set up a strong Pawn center (Pawns at d4, e5). Black's chief trump for the moment is his Knight at e4: [p57]he would like to keep it there as long as possible. Further he must either prevent White from maintaining a Pawn center or break it up as soon as it is formed. Another goal that he may pursue is the artificial isolation of the White e-pawn by ...c5, ...Nc6, eventually ...d4 if necessary.
+
+For the realization of his objectives Black may choose one of five moves.}
+5 ... B-QKt5 {I. <<5 ... B-QKt5>> is obviously meant to prevent d3.}
+  ( 5 ... B-QB4 {[p57]II. <<5 ... B-QB4>> is designed to secure the position of the Knight at e4. <<6 P-Q4>>, however, strengthens White's center, so that after the normal sequence <<6 ... B-QKt5; 7 Q-Q3, P-QB4>> (he must not give his opponent time to consolidate); [p58]<<8 PxP, KtxP; 9 Q-K3, Kt-B3; 10 B-Kt5>> the chances are about even.}
+    6 P-Q4 B-QKt5 7 Q-Q3 P-QB4 8 PxP KtxP 9 Q-K3 Kt-B3 10 B-Kt5 )
+  ( 5 ... B-K2 {[p58]III. <<5 ... B-K2>> is simplest, but not the most promising. Then since <<6 P-Q3, KtxKt; 7 PxKt, O-O>> would have to be followed by <<8 P-Q4>>, White plays <<6 P-Q4>> immediately. After the natural <<6 ... O-O; 7 B-Q3, P-KB4!>> White must either let the intruder stay there indefinitely or give up his center. On <<8 PxP>> e.p., there is a finesse: <<8 ... BxP!>> which yields Black immediate equality, since he can develop without any trouble.}
+    6 P-Q4 O-O 7 B-Q3 P-KB4! 8 PxP BxP! )
+  ( 5 ... B-KKt5 {IV. <<5 ... B-KKt5>> is played with a view to undermining the support of the White center Pawns. On <<6 P-Q3, KtxKt; 7 PxKt, P-QB4; 8 B-K2, Kt-B3>> he has already created a threat: the White center is none too secure. Likewise on <<~6 Q-K2, KtxKt; 7 KtPxKt, P-QB4>> Black gets a satisfactory game if he challenges the White center early.}
+    6 P-Q3
+      ( 6 Q-K2 KtxKt 7 KtPxKt P-QB4 )
+    6 ... KtxKt 7 PxKt P-QB4 8 B-K2 Kt-B3 )
+  ( 5 ... Kt-QB3 {V. <<5 ... Kt-QB3>> is a promising counter-attacking line. Here again Black may artificially isolate the e-pawn after <<6 P-Q3, KtxKt; 7 PxKt, P-Q5>>. And on <<~6 Q-K2?, B-KB4!; 7 Q-Kt5, P-QR3!>> gives Black strong counterplay for the Pawn.
+
+On the whole, Black has a variety of good defenses to choose from.}
+    6 P-Q3
+      ( 6 Q-K2? B-KB4! 7 Q-Kt5 P-QR3! )
+    6 ... KtxKt 7 PxKt P-Q5 )
+6 Q-K2!
+  ( 6 B-K2 {If White tries to develop normally with <<6 B-K2, O-O; 7 O-O, Kt-QB3!>>, he does get the worst of it, since he must resort to artificial measures to get his Bishop out.}
+    6 ... O-O 7 O-O Kt-QB3! )
+6 ... KtxKt {But instead <<6 Q-K2!>> compels Black to get rid of his Knight.}
+7 QPxKt B-K2 8 B-B4 P-QB4
+9 O-O-O! {Gives White good attacking possibilities. The advantage of castling on opposite sides is that the Pawns may be advanced without exposing one's own King. Further, White's King has an extra Pawn for protection here.}
+
+@outro {[p58]Other lines often transpose into the King's Gambit Declined.}

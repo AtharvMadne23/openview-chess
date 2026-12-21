@@ -1,0 +1,65 @@
+@id: ruy-lopez-older
+@title: Ruy Lopez: Older Defenses
+@heading: IV. Ruy Lopez: 1.e4 e5 2.Nf3 Nc6 3.Bb5
+@pages: 27-31
+
+{[p27]Since White's only trump is the initiative or the extra move, he is the first who can attack anything. Consequently, to force the game into favorable channels he must use threats. <<2 Kt-KB3>> fits in, because it menaces the e-pawn. And <<3 B-Kt5>> is the most logical continuation because it attacks the defender of the e-pawn and thus continues the series of threats. It is no surprise that of all the openings in this chapter the Ruy Lopez is hardest for Black to meet.
+
+One reason why the Ruy Lopez is so strong is that the most natural sequence of moves leads to an ideal position for White (Diagram No. 6).
+
+It took quite a while for experts to appreciate the strength of this and similar lines. The two main older defenses, which are now the buffalo of the e-pawn openings, dominated the stage right up to the twenties, but then gradually disappeared.
+
+[p28]If he does not choose the modern waiting move, <<3 ... P-QR3>>, Black must adopt one of the usual two defensive systems: strong point or counter-attack. It should be noted that the only alternative which does not yield White a marked advantage is <<~3 ... B-B4>>, the Classical Defense, but that it is inadequate because White secures stronger center Pawns at an early stage.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 B-Kt5
+3 ... P-Q3 {[p28]The strong point line is the Steinitz Defense, <<3 ... P-Q3>>. Only the opening defeats its purpose because Black cannot avoid the exchange ...exd4 (as he can in other lines). As a result he must submit to an inferiority in the center which, if coupled with a cramped position, will spell his downfall sooner or later. His only hope then is a series of exchanges. For, as we know, the value of the superior center Pawn is that it keeps the opponent's position congested. With many pieces on the board, Black's game is bound to be cramped because he disposes of less terrain, but once a number have gone into the woodpile Black has more room and the enemy center Pawn has lost most of its strength.
+
+This theoretical discussion explains virtually everything in the Steinitz. White's first task is to compel ...exd4 (which is done easily enough). Then he avoids exchanges and seeks to build up an attack. Black on the other hand must exchange as much as possible in order to free himself. If successful, he has excellent drawing chances, but the fight is always uphill. The whole defense, incidentally, is a classic illustration of the fundamental principle that a cramped position is freed by exchanges, but exploited by an attack.}
+  ( 3 ... B-B4 {The Classical Defense: the only alternative (besides <<~3 ... P-QR3>>) which does not yield White a marked advantage at once, but it is inadequate because White secures stronger center Pawns at an early stage.} )
+  ( 3 ... Kt-B3 {[p29]On the other hand, the immediate counter-attack <<3 ... Kt-KB3>> involves a good deal of tricky play, and is not theoretically refuted, but Black's game remains slightly uncomfortable in all variations. The line which practically banished <<~3 ... Kt-KB3>> from tournament play involves developing quickly and taking advantage of the exposed position of Black's f6-knight.}
+    4 O-O KtxP
+    5 P-Q4 B-K2
+      ( 5 ... P-QR3 {[p30]Instead of <<~5 ... B-K2>>, however, Black can still save himself with either <<5 ... P-QR3>> (which would transpose into Morphy Defense lines) or <<~5 ... Kt-Q3>>.} )
+      ( 5 ... Kt-Q3 {For example <<5 ... Kt-Q3; 6 PxP!, KtxB; 7 P-QR4, P-Q3; 8 P-K6, PxP!>> and Black can survive the storm.}
+        6 PxP! KtxB 7 P-QR4 P-Q3 8 P-K6 PxP! )
+    6 Q-K2! Kt-Q3 7 BxKt KtPxB 8 PxP
+    8 ... Kt-Kt2 {Forced.}
+    9 Kt-B3 O-O
+    10 Kt-Q4! {Either <<10 Kt-Q4!>> or <<~10 R-K1>> prevents the liberating ...d5 for a while and assures White a tangible advantage because of Black's development. The central idea for White throughout is to restrain the enemy center Pawns and thus prevent Black from developing normally. If Black can advance his center Pawns successfully he will be all right, but against best play he cannot do so.
+
+[p30]Other lines would transpose into some defense already discussed and seen to be inferior, such as the Steinitz or Classical. However, one point is worth noting. The strongest line against the Steinitz is that with Bxc6 and Qd3 before castling. So after <<~4 O-O>>, if Black transposes into the Steinitz the advantage that White secures will not be so crushing. This is why anyone who chooses this system should begin with <<~3 ... Kt-KB3>>, rather than the Steinitz directly.}
+      ( 10 R-K1 ) )
+  ( 3 ... P-QR3! {[p30]That Black never really does well is clear enough, but the reason is a bit harder to ferret out. It may have been noticed that in virtually all cases Black's Knight on c6 was chained to its post until castling was completed. Nor was there ever time to free the Knight. Consequently, if some move could be found which would infuse more life into this chunk of wood in the opening stages Black's game would be bound to improve.
+
+Such a move is <<3 ... P-QR3!>>, the indispensable prelude to all good defenses. It is possible only because White's threat of <<4 BxKt, QPxB; 5 KtxP>> cannot be carried out immediately in view of the reply <<5 ... Q-Q5!>> which regains the Pawn with an excellent game.
+
+Just how great a difference the interpolation of the Pawn move makes is well illustrated by a comparison of two sets of variations.}
+    4 B-R4
+      ( 4 BxKt QPxB 5 KtxP Q-Q5! )
+    4 ... P-Q3 {[p31]Compare the Steinitz without ...a6 (<<~3 ... P-Q3; 4 P-Q4, B-Q2; 5 Kt-B3, Kt-B3; 6 BxKt, BxB; 7 Q-Q3, PxP; 8 KtxP, B-Q2; 9 B-Kt5>>), where White has much the better of it because of his powerful center.}
+      ( 4 ... Kt-B3 {Compare the Berlin Defense without ...a6 (<<~3 ... Kt-B3; 4 O-O, KtxP; 5 P-Q4, B-K2; 6 Q-K2, Kt-Q3; 7 BxKt, KtPxB; 8 PxP, Kt-Kt2; 9 Kt-B3>>), where White has a marked advantage because Black's Knight has had to move so often.}
+        5 O-O KtxP 6 P-Q4 P-QKt4 7 B-Kt3 P-Q4 8 PxP B-K3
+        9 P-B3 {Even game because Black has been able to maintain his Knight at e4 and develop quickly.} )
+    5 P-Q4? P-QKt4! 6 B-Kt3 KtxP 7 KtxKt PxKt 8 B-Q5! R-Kt1 9 B-B6ch
+    9 ... B-Q2 {Even game because all the exchanges have weakened White's position and liberated Black's pieces.} )
+4 P-Q4 B-Q2 5 Kt-B3 Kt-B3
+6 O-O
+  ( 6 BxKt! {[p29]Still, if this were the best that White could do, the defense would be sufficient for a draw with exact play. This fact led to a search for improvements for White, and they were found. First of all, White reasons that since he cannot avoid all exchanges, he had better concentrate on finding the one which will be most effective. This turns out to be Bxc6 at an early stage: <<6 BxKt!>> (the point to the immediate capture is that White reserves the possibility of castling on the Queenside, which is of great value in some lines).}
+    6 ... BxB {Forced.}
+    7 Q-Q3! {Now the Black e-pawn is attacked.}
+    7 ... PxP 8 KtxP B-Q2 9 B-Kt5 B-K2 10 O-O-O! O-O
+    11 P-B4 {White has a powerful attack (the *attack* is the way to exploit a congested position).
+
+Perhaps the decisive reason why this defense has gone out of fashion is not so much that Black must lose by force (such a claim would be exaggerated) but that the best he can possibly do, and that only in a few cases, is draw after a long uphill fight.} )
+6 ... B-K2
+7 R-K1 {[p28]So far, so good: everything has been normal development for both sides. But now Black discovers that he cannot castle because of the trap <<7 ... O-O?>>.}
+7 ... PxP {[p29]So <<7 ... PxP>> (instead of <<~7 ... O-O>>) is forced.}
+  ( 7 ... O-O? {The famous trap.}
+    8 BxKt BxB 9 PxP PxP 10 QxQ QRxQ 11 KtxP BxP 12 KtxB KtxKt 13 Kt-Q3 P-KB4 14 P-KB3 B-B4ch
+    15 KtxB KtxKt 16 B-Kt5 R-Q4 17 B-K7 R-B2
+    18 P-QB4 {And wins.} )
+8 KtxP O-O
+  ( 8 ... KtxKt {Now we find a striking illustration of the principle enunciated above: the more pieces exchanged, the better Black's game becomes. Thus where three pieces go from each camp, White's advantage is so small that Black can draw without much trouble.}
+    9 QxKt BxB! 10 KtxB P-QR3! 11 Kt-B3 O-O
+    12 B-Kt5 Kt-Q2 {With fewer exchanges, White secures a slight, but unmistakable superiority.} )
+9 B-B1! {[D6][p27]White has the better Pawn center and Black's position is badly cramped: the ideal position for White in the Ruy Lopez.}

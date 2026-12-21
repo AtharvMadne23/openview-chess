@@ -1,0 +1,47 @@
+{
+  "id": "giri-italian",
+  "title": "Anish Giri's Italian",
+  "author": "Anish Giri",
+  "year": null,
+  "source": "https://lichess.org/study/ryP8XNuq",
+  "pgn": "study.pgn",
+  "groups": [
+    {
+      "title": "Introduction",
+      "match": "Introduction - "
+    },
+    {
+      "title": "Italian 6...d5",
+      "match": "Italian 6...d5"
+    },
+    {
+      "title": "Italian 6...a6",
+      "match": "Italian 6...a6"
+    },
+    {
+      "title": "Italian 6...O-O",
+      "match": "Italian 6...O-O"
+    },
+    {
+      "title": "Italian 3...Nf6 4.d3",
+      "match": "Italian 3...Nf6 4.d3"
+    },
+    {
+      "title": "Italian sidelines",
+      "match": "Italian − 3rd & 4th Move Sidelines"
+    },
+    {
+      "title": "Petroff 3.d4",
+      "match": "Petroff 3.d4"
+    },
+    {
+      "title": "Philidor",
+      "match": "1.e4 e5 2.Nf3 d6 The Philidor Defense"
+    },
+    {
+      "title": "2nd move sidelines",
+      "match": "1.e4 e5 2.Nf3 − 2nd Move Sidelines"
+    }
+  ],
+  "variation_sections": true
+}

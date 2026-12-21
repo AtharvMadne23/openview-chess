@@ -1,0 +1,28 @@
+@id: petroff
+@title: Petroff's Defense
+@side: black
+@heading: Petroff's Defense: 1.e4 e5 2.Nf3 Nf6
+@pages: 53-54
+
+{[p53]Here we have the counter-attack in its most elemental form. Again the usual advantages and disadvantages appear: Black develops quickly, but at the cost of a rather loose position.
+
+Omitting transpositions into other openings (e.g., <<3 Kt-B3, Kt-QB3>>; or <<~3 Kt-B3, B-Kt5>>), there are only two possibilities for White if he is to try to secure an advantage: <<~3 KtxP>> and <<~3 P-Q4>>, both designed to gain the upper hand in the center immediately.}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-KB3
+3 KtxP P-Q3
+  ( 3 ... KtxP? {After <<3 KtxP, KtxP?>> Black loses a Pawn because of <<4 Q-K2, Q-K2; 5 QxKt, P-Q3; 6 P-Q4>>.}
+    4 Q-K2 Q-K2 5 QxKt P-Q3 6 P-Q4 )
+4 Kt-KB3 KtxP
+5 P-Q4 {Instead, the normal sequence is <<3 KtxP, P-Q3; 4 Kt-KB3, KtxP; 5 P-Q4>>.}
+  ( 5 Q-K2 {The alternative <<5 Q-K2>> on White's 5th move is designed to exploit the extra move in an endgame. So slight a superiority, however, is too little to win against modern technique. A typical line is <<5 Q-K2, Q-K2; 6 P-Q3, Kt-KB3; 7 B-Kt5, QxQch; 8 BxQ, B-K2; 9 Kt-B3, B-Q2; 10 O-O-O, P-KR3!; 11 B-R4, Kt-B3>>, etc.}
+    5 ... Q-K2 6 P-Q3 Kt-KB3 7 B-Kt5 QxQch 8 BxQ B-K2 9 Kt-B3 B-Q2 10 O-O-O P-KR3! 11 B-R4 Kt-B3 )
+5 ... P-Q4 {Further play revolves around the position of the Black Knight at e4. White undermines its position by Bd3, c4 and Re1, eventually Nc3. Black, on the other hand, maintains the strongly centralized horseman until he has no further choice in the matter.}
+6 B-Q3 B-Q3
+  ( 6 ... B-K2 {Black can also vary with <<6 ... B-K2>> (instead of <<~6 ... B-Q3>>) in order to have the d-pawn defended. With a simple line such as c4, Re1, Nc3, eventually Ne5, White retains control of slightly more terrain.} )
+7 O-O O-O
+8 Kt-B3
+  ( 8 P-B4 )
+8 ... KtxKt 9 PxKt B-KKt5 10 R-Kt1 P-QKt3
+11 P-B4 {The natural continuation, with about even prospects.}
+
+@outro {[p53]The alternative <<3 P-Q4>> is based on the idea of exploiting the undefended Black center. Thus on <<3 ... PxP; 4 P-K5, Kt-K5; 5 QxP>> Black apparently has to lose more time. [p54]Still, <<5 ... P-Q4!>> is an adequate reply because the White Queen is too exposed. Black secures a rather cramped position, but since he has no organic weaknesses his game is not too bad.}

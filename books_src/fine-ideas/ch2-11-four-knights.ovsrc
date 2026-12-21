@@ -1,0 +1,80 @@
+@id: four-knights
+@title: Four Knights' Game
+@heading: Four Knights' Game: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6
+@pages: 45-50
+
+{[p45]In this relatively tame opening White departs from his usual attempt to get the better of it with an early d4 and relies solely on his extra move. Because of the paucity of direct threats Black can content himself with copying his opponent's moves and is therefore faced by no difficult problems at an early stage. Later on, however, he must watch his step because [p46]he cannot continue aping the other fellow indefinitely. He can also, if he so desires, try a most promising attack of his own (Rubinstein Defense).
+
+White must threaten something early, for otherwise Black will be able to counter with ...d5 or develop all his pieces without any trouble. So <<4 B-Kt5>>. Now the question for Black all along is: When shall I break the symmetry?}
+
+1 P-K4 P-K4 2 Kt-KB3 Kt-QB3 3 Kt-B3 Kt-B3
+4 B-Kt5
+  ( 4 P-KKt3 {[p50]White may if he so desires transpose into the Scotch Game or the Giuoco Piano on his fourth move. On untheoretical lines, the usual rejoinder of ...d5 guarantees equality. E.g., <<4 P-KKt3, P-Q4; 5 PxP, KtxP; 6 B-Kt2, KtxKt; 7 KtPxKt, B-Q3>> etc.}
+    4 ... P-Q4 5 PxP KtxP 6 B-Kt2 KtxKt 7 KtPxKt B-Q3 )
+4 ... B-Kt5
+  ( 4 ... Kt-Q5 {[p49]While White does not secure any noticeable advantage in the variations with <<~4 ... B-Kt5>>, he none the less retains the initiative. Consequently the Four Knights' would undoubtedly be more popular were it not for the speculative but promising Rubinstein Defense: <<4 B-Kt5, Kt-Q5>>. The thought underlying this gambit is that Black can secure adequate counterplay by developing and hitting at the White center. Despite a great deal of analysis, the sacrifice is still considered sound. The strategic ideas, as in most gambits, are of minor importance: tactics predominates.}
+    5 KtxP {First of all we have the most obvious line <<5 KtxP>>. Then it has been found that Black can equalize with <<5 ... Q-K2>>.}
+      ( 5 B-R4 {Since the direct acceptance fails, the indirect alternatives must be considered. For Black cannot merely offer the Pawn for one move and then call it quits: his object is to secure a good game, and he must not rest before that is done. The chief advantage of the Knight sortie in that connection is that it leaves the way open for the development of the Black dark-squared Bishop. (It will be recalled that this is a great problem in many variations of the Ruy Lopez.) Thus after either <<5 B-R4>>, or <<~5 B-B4>>, ...Bc5 must be tried.
+
+After <<5 B-R4>>, Black profits from the fact that the White diagonal d1-h5 cannot be held by the Bishop, so that if he can secure the pin ...Bg4 he will have a good bind.}
+        5 ... B-B4 6 KtxP O-O!
+        7 O-O {Likewise on the normal <<7 O-O, P-Q3>> (or even ...d5: the point is that White must not be allowed to develop properly); <<8 Kt-Q3>> (forced, since <<~8 Kt-B3?, B-KKt5>> is disastrous), <<8 ... B-Kt3!; 9 K-R1!, Kt-Kt5!; [p50]10 Kt-Q5, Q-R5; 11 P-KR3, P-KB4>> Black's attack is very hard to meet. On other replies Black likewise gets enough play for the Pawn by speedy and pointed development.}
+          ( 7 Kt-B3 {If now <<7 Kt-B3, P-Q4; 8 P-Q3, B-KKt5>> White's game is far from easy.}
+            7 ... P-Q4 8 P-Q3 B-KKt5 )
+        7 ... P-Q3 8 Kt-Q3 B-Kt3! 9 K-R1! Kt-Kt5! 10 Kt-Q5 Q-R5 11 P-KR3 P-KB4 )
+      ( 5 B-B4 {[p50]Similarly on <<5 B-B4>>, <<5 ... B-B4!>> can be and should be ventured.}
+        5 ... B-B4! 6 KtxP
+        6 ... Q-K2! {Now <<6 ... O-O>> is not good because the critical diagonal can be held by the Bishop: <<7 O-O, P-Q3; 8 Kt-B3, B-KKt5; 9 B-K2!>> etc.}
+          ( 6 ... O-O 7 O-O P-Q3 8 Kt-B3 B-KKt5 9 B-K2! )
+        7 Kt-B3 P-Q4! 8 BxP B-KKt5 9 P-Q3 P-B3 10 B-Kt3
+        10 ... Kt-Q2! {Takes advantage of the weak diagonal.} )
+      ( 5 O-O {White may wish to exploit the Knight thrust by concentrating on quick development himself, but this leads to nothing because Black's position is too solid. E.g., on <<5 O-O, KtxB; 6 KtxKt, P-B3; 7 Kt-B3, P-Q3; 8 P-Q4, Q-B2>> or <<~5 B-K2, KtxKtch; 6 BxKt, B-B4; 7 O-O, O-O; 8 P-Q3, P-Q3; 9 B-K3, R-K1>> Black has little to fear. The point is that the exchange frees his game to such an extent that even if White gets a slightly stronger Pawn center it will be of little avail because there is too little to constrict in the Black camp.}
+        5 ... KtxB 6 KtxKt P-B3 7 Kt-B3 P-Q3 8 P-Q4 Q-B2 )
+      ( 5 B-K2 5 ... KtxKtch 6 BxKt B-B4 7 O-O O-O 8 P-Q3 P-Q3 9 B-K3 R-K1 )
+    5 ... Q-K2 6 P-B4 KtxB 7 KtxKt P-Q3 8 Kt-KB3 QxPch 9 K-B2 Kt-Kt5ch 10 K-Kt3
+    10 ... Q-Kt3! {The exposure of the White King will soon lead to an incurable lung disease. Here White pursues the plan of gaining material, while the Black attack is too strong: the best that White can do is content himself with an even game.} )
+  ( 4 ... B-B4 {[p48]The same holds for <<4 ... B-B4; 5 O-O, P-Q3; 6 P-Q4>>. It must not be supposed that because White does not play d4 immediately he will never do so when an opportunity arises.}
+    5 O-O P-Q3 6 P-Q4 )
+5 O-O O-O
+  ( 5 ... P-Q3 {[p48]Black must be careful not to allow a favorable transposition into the Ruy Lopez. E.g., on <<5 ... P-Q3>> (instead of <<~5 ... O-O>>); <<6 Kt-Q5!, B-QB4; 7 P-Q4!, PxP; 8 KtxQP>> is a line similar to the Classical Defense to the Ruy Lopez.}
+    6 Kt-Q5! B-QB4 7 P-Q4! PxP 8 KtxQP )
+6 P-Q3 P-Q3
+  ( 6 ... BxKt {[p47]It is a natural impulse for Black to try to force the normal ...d5 in view of White's seemingly passive play. But there is a tactical refutation: <<4 B-Kt5, B-Kt5; 5 O-O, O-O; 6 P-Q3, BxKt; 7 PxB, P-Q4?; 8 BxKt, PxB; 9 KtxP, Q-Q3; 10 B-B4, R-K1; 11 PxP!, RxKt; 12 P-Q4>> and White should win.}
+    7 PxB P-Q4? 8 BxKt PxB 9 KtxP Q-Q3 10 B-B4 R-K1 11 PxP! RxKt
+    12 P-Q4 {And White should win.} )
+7 B-Kt5
+  ( 7 Kt-K2 {[p48]The symmetrical line where White tries <<7 Kt-K2>> (instead of <<~7 B-KKt5>>) offers fewer difficulties because Black can keep on copying longer: <<7 ... Kt-K2; 8 P-B3, B-R4; 9 Kt-Kt3, P-B3; 10 B-R4, Kt-Kt3; 11 P-Q4>> and now <<11 ... P-Q4!>> liquidates the center problem.}
+    7 ... Kt-K2 8 P-B3 B-R4 9 Kt-Kt3 P-B3 10 B-R4 Kt-Kt3 11 P-Q4 P-Q4! )
+7 ... BxKt {[p46]So Black must vary earlier. Experience has shown that the sixth or seventh move is best (unless he plays the Rubinstein Line), so <<7 ... BxKt>> (instead of <<~7 ... B-Kt5?>>).}
+  ( 7 ... B-Kt5? {After <<7 ... B-Kt5?; 8 Kt-Q5>> White has a won game.}
+    8 Kt-Q5 )
+  ( 7 ... Kt-K2 {[p48]Of the other deviations for Black at an earlier stage (again excepting the Rubinstein Defense) <<7 ... Kt-K2>> in the main line (instead of <<~7 ... BxKt>>) is most important. Black's idea is to bolster the center with ...Ng6, ...c6, and ...d5, eventually releasing the pin by ...Qd6. The weakening of the Black King position by <<~8 BxKt, PxB; 9 Kt-KR4>> and f4 is hard to exploit: there is enough compensation for the defender in his strong center, the open g-file may even work out to his advantage. Black must, however, avoid allowing his light-squared Bishop to be shut in without securing counterplay in return.}
+    8 Kt-KR4 {Instead of <<~8 BxKt>>, a natural reply is <<8 Kt-KR4>> (to play f4).}
+      ( 8 BxKt PxB 9 Kt-KR4 )
+    8 ... P-B3 9 B-QB4
+    9 ... Kt-Kt3 {A better reply for Black is <<9 ... Kt-Kt3>> (instead of <<~9 ... P-Q4>>) and if then <<10 KtxKt, PxKt; 11 P-B4, B-QB4ch; 12 K-R1, B-K6!>> the exchanges free Black's game satisfactorily.}
+      ( 9 ... P-Q4 {Now <<9 ... P-Q4; 10 B-Kt3, Q-Q3; 11 P-KR3, P-KR3; 12 BxKt, QxB; 13 Q-R5!>> leaves Black's center Pawns weak (this motif of allowing an advance of Pawns in the center and then hammering away at them occurs chiefly in Queen's Pawn openings, but also in King's Pawn games on occasion).}
+        10 B-Kt3 Q-Q3 11 P-KR3 P-KR3 12 BxKt QxB 13 Q-R5! )
+    10 KtxKt PxKt 11 P-B4 B-QB4ch 12 K-R1 B-K6! )
+8 PxB {[D11][p46]Examination of the diagrammed position reveals several features which must be taken into consideration in deciding upon the continuation.
+
+White has the inferior Pawn position, but the two Bishops and somewhat more freedom for his pieces. Thus he wants an open game and a mobile Pawn center. Black with his Knights prefers a closed position where he will be able to secure impregnable posts for his horsemen (especially c5). A locked center is better for him. Further, he notes that White will soon try d4. To close the center he will then have to hammer [p47]away with ...c5 (compare Ruy Lopez variations), so that he must get his Knight on c6 out of the way.}
+8 ... Q-K2 {An ideal move for Black in Diagram No. 11 is <<8 ... Q-K2>>, which strengthens the center and clears the way for a regrouping of the pieces.}
+  ( 8 ... Kt-K2 {One obvious idea is to shift the Knight to g6 via e7, but this is refuted after <<8 ... Kt-K2>> by <<9 Kt-R4!, Kt-Kt3; 10 KtxKt, RPxKt; 11 P-KB4>> and White has an overwhelming position.}
+    9 Kt-R4! Kt-Kt3 10 KtxKt RPxKt 11 P-KB4 )
+  ( 8 ... P-KR3 {Again, since Knights are better than Bishops in closed Pawn positions, Black may reason that he should exchange his light-squared Bishop for the White Knight on f3 with ...Bg4, but his game remains too cramped.}
+    9 B-KR4 B-Kt5
+      ( 9 ... P-KKt4 {Refuted by the usual KtxKtP.}
+        10 KtxKtP )
+    10 P-KR3 BxKt 11 QxB P-Kt4 12 B-Kt3 Kt-Q2 13 P-Q4 P-B3 14 Q-Kt4 K-R1
+    15 P-KR4 {And White's game remains freer: he can build up a strong attack on the h-file.} )
+9 R-K1
+  ( 9 Q-Q2 {A noteworthy improvement for White in the main line is <<9 Q-Q2>> (instead of <<~9 R-K1>>), so that if then <<9 ... Kt-Q1; 10 P-Q4, Kt-K3?>> would lose the e-pawn without adequate compensation. However, Black can then lift the pin by ...a6, ...Na5, and ...Qe6 after the exchange of the enemy light-squared Bishop.}
+    9 ... Kt-Q1 10 P-Q4 Kt-K3? )
+9 ... Kt-Q1
+  ( 9 ... P-QR3 {Black can simplify his problem by compelling the early exchange of the White light-squared Bishop by <<9 ... P-QR3>> (instead of <<~9 ... Kt-Q1>>): <<10 B-QB4, Kt-QR4; 11 Kt-Q2, P-R3!>> (he must be careful not to let the pin become too dangerous), etc.}
+    10 B-QB4 Kt-QR4 11 Kt-Q2 P-R3! )
+10 P-Q4 Kt-K3 11 B-QB1 P-B4! 12 P-Kt3 Kt-B2 13 B-B1 B-Kt5 14 P-KR3 B-R4 15 B-KKt2 QR-Q1
+16 P-Q5 Q-Q2 {[p47]A normal line where both sides are partially satisfied, with about even chances. Note here that White delayed closing the center as long as feasible, but that he could not delay it indefinitely.}
+
+@outro {[p50]It should be noted that when White is anxious to draw no weapon is more effective against a player of equal strength. Against complicated lines he can always simplify by exchanges.}

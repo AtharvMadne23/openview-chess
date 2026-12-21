@@ -1,0 +1,17 @@
+@id: vienna-scotch-gambits
+@title: Vienna and Scotch Gambits
+@heading: Vienna Gambit (2.Nc3 Nc6 3.f4 exf4) and Scotch Gambit (2.Nf3 Nc6 3.d4 exd4)
+@pages: 68-69
+
+{[p68]*Vienna Gambit: 1.e4 e5 2.Nc3 Nc6 3.f4 exf4.* This is one of the few cases where Black can afford to hold on to his material. The reason is that the development of the Knight at c3 is not particularly favorable in the King's Gambit or allied lines.}
+
+1 P-K4 P-K4 2 Kt-QB3 Kt-QB3 3 P-B4 PxP 4 Kt-B3 P-KKt4
+5 P-Q4
+  ( 5 P-KR4 {Likewise <<5 P-KR4, P-Kt5; 6 Kt-KKt5, P-KR3; 7 KtxP, KxKt; 8 P-Q4, P-Q4!>> is not adequate because of the loss of time.}
+    5 ... P-Kt5 6 Kt-KKt5 P-KR3 7 KtxP KxKt 8 P-Q4 P-Q4! )
+5 ... P-Kt5
+6 B-B4 PxKt {The line with <<4 Kt-B3, P-KKt4; 5 P-Q4, P-Kt5; 6 B-B4, PxKt>> (Pierce Gambit) has been refuted.}
+
+@outro {[p68]*Scotch Gambit: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4.* This is somewhat more promising for the attacker, though it need not be feared by Black. On <<1 P-K4, P-K4; 2 Kt-KB3, Kt-QB3; 3 P-Q4, PxP; 4 B-QB4, B-B4; 5 P-B3, PxP>> (<<~5 ... P-Q6>> and straight development equalizes); <<6 KtxP, P-Q3; 7 Q-Kt3!, Q-Q2; 8 Kt-Q5!, KKt-K2; 9 Q-B3, O-O>> leaves the chances about even. Note that [p69]White's trumps are his superior development and the pressure on Black's f7-pawn.
+
+The Scotch may also transpose into a variety of other openings.}

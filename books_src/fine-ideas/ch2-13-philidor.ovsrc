@@ -1,0 +1,30 @@
+@id: philidor
+@title: Philidor's Defense
+@side: black
+@heading: Philidor's Defense: 1.e4 e5 2.Nf3 d6
+@pages: 51-53
+
+{[p51]This is the strong point defense reduced to its essentials. It has the outstanding merit of that type of game (solidity) and it has its outstanding demerit (lack of mobility).
+
+Black must be on his guard against a number of traps, all [p52]based on the weakness of his f7-square and his cramped King position.}
+
+1 P-K4 P-K4 2 Kt-KB3 P-Q3
+3 P-Q4 Kt-Q2
+  ( 3 ... B-Kt5? {On the normal course <<3 P-Q4, B-Kt5?>>, e.g., leads to the loss of a Pawn after <<4 PxP, BxKt; 5 QxB, PxP; 6 B-QB4, Kt-KB3; 7 Q-QKt3>>, etc.}
+    4 PxP BxKt 5 QxB PxP 6 B-QB4 Kt-KB3 7 Q-QKt3 )
+  ( 3 ... PxP {[p52]The abandonment of the center with <<3 ... PxP>> is sometimes seen, but nevertheless bad, since Black gets nothing in return. White can recapture with either Knight or Queen and secures an ideal development.}
+    4 KtxP )
+  ( 3 ... P-KB4? {[p52]Finally, it should be noted that if White does not harass the Black center with d4, the second player can secure good counter-chances with the natural ...f5. On <<3 P-Q4>>, however, <<3 ... P-KB4?>> is shown to be premature [p53]by <<4 Kt-B3!, Kt-KB3; 5 PxKP, KtxP; 6 KtxKt, PxKt; 7 Kt-Kt5, P-Q4; 8 P-K6, B-QB4; 9 KtxKP!>>}
+    4 Kt-B3! Kt-KB3 5 PxKP KtxP 6 KtxKt PxKt 7 Kt-Kt5 P-Q4 8 P-K6 B-QB4 9 KtxKP! )
+4 B-QB4
+4 ... P-QB3 {[p52]But the defender can avoid all the traps and secure a tenable though passive position with <<4 B-QB4, P-QB3>>.}
+  ( 4 ... B-K2? {Likewise on <<3 P-Q4, Kt-Q2; 4 B-QB4, B-K2?; 5 PxP, PxP; 6 Q-Q5>> is immediately disastrous.}
+    5 PxP PxP 6 Q-Q5 )
+5 Kt-B3 B-K2 6 O-O KKt-B3
+7 P-QR4 O-O 8 Q-K2 P-KR3 9 B-Kt3 Q-B2
+10 P-R3 K-R2 11 B-K3 P-KKt3
+12 QR-Q1 {The two prophylactic moves <<~7 P-QR4>> and <<~10 P-R3>> have been stressed because they illustrate the all-important principle that by depriving the enemy of counterplay, a cramped but sound position such as Black's here has all the life taken out of it and is reduced to pure passivity.
+
+Black may follow one of two lines to get some counterplay: after due preparation ...exd4 and pressure on the White e-pawn, or maneuver his Knight to f5. White can proceed by opening some lines (especially with f4) and securing an attack. All told, such positions offer the defender little promise against a person equipped with modern technique.
+
+One of the chief merits of the defense is that it is rather difficult for White to form a good plan right after the opening in view of Black's lack of obvious weaknesses. One worthwhile idea is the fianchetto of the dark-squared Bishop, in order to hammer away at the d-pawn. Another, as mentioned, is playing f4 early.}
