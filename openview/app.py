@@ -357,6 +357,21 @@ class Api:
             self._remember()
             return self._state()
 
+    def delete_lines_from(self, move: str | None = None) -> dict:
+        """Delete your saved lines that continue from the current position (only those going
+        on with `move`, if given), and the notes and evals on the positions that go with them.
+        Book moves are never touched."""
+        with self._lock:
+            path = self._path()
+            study, sid = self._study(), self._section.id
+            study.delete_from(sid, path, move)
+            study.forget_positions(sid, lambda p: self._known(p) or not p)
+            self._evals = {k: v for k, v in self._evals.items()
+                           if k[0] != sid or self._known(list(k[1]))
+                           or self._analysis[:len(k[1])] == list(k[1])}
+            self._remember()
+            return self._state()
+
     def _noteable(self, path: list[str]) -> bool:
         """Your notes go on book positions and on saved lines, never on unsaved exploration.
         They're stored apart from the book: the book's own text can't be changed."""
@@ -431,6 +446,8 @@ class Api:
             "variations": self._variations(path, board),
             "explanation": self._explanation(path),
             "self": self._self_state(path),
+            "selfLinesHere": sum(1 for l in self._study().lines_through(section.id, path)
+                                 if len(l["path"]) > len(path)),
             "evalPending": bool(self._eval_timer) and self._engine_on,
             "enteredLine": self.__dict__.pop("_entered_line", False),
             "noteEnabled": noted,
@@ -499,7 +516,8 @@ class Api:
             out.append({"uci": uci, "san": board.san(chess.Move.from_uci(uci)),
                         "kind": "self", "main": False,
                         "losing": any(x["losing"] for x in group),
-                        "eval": group[0].get("eval", ""), "lineId": group[0]["id"]})
+                        "eval": group[0].get("eval", ""), "lineId": group[0]["id"],
+                        "count": len(group)})
         return out
 
     def _explanation(self, path: list[str]) -> dict:

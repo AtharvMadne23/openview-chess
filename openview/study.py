@@ -72,6 +72,40 @@ class Study:
         self.lines = [l for l in self.lines if l["id"] != line_id]
         self.save()
 
+    def delete_from(self, section: str, path: list[str], move: str | None = None) -> int:
+        """Remove what your saved lines add beyond `path` (only those continuing with `move`,
+        if given): a line that leaves the book at `path` or later goes entirely, one you're
+        already inside is cut back to `path`. Returns how many lines were removed or shortened."""
+        n, kept, changed = len(path), [], 0
+        for line in self.lines:
+            if line["section"] != section or line["path"][:n] != path or len(line["path"]) <= n                     or (move and line["path"][n] != move):
+                kept.append(line)
+                continue
+            changed += 1
+            if n > line["branch"]:                 # path is inside this line: keep its start
+                line["path"] = list(path)
+                kept.append(line)
+        # a shortened line that's now just the start of another saved line adds nothing
+        out = []
+        for line in kept:
+            covered = any(o is not line and o["section"] == line["section"]
+                          and len(o["path"]) > len(line["path"])
+                          and o["path"][:len(line["path"])] == line["path"] for o in kept)
+            if not covered:
+                out.append(line)
+        self.lines = out
+        self.save()
+        return changed
+
+    def forget_positions(self, section: str, keep) -> None:
+        """Drop notes and evals of `section` whose positions `keep(path)` no longer allows."""
+        for store in (self.notes, self.evals):
+            for key in list(store):
+                sec, _, moves = key.partition("|")
+                if sec == section and not keep(moves.split() if moves else []):
+                    del store[key]
+        self.save()
+
     # ---------- notes ----------
 
     @staticmethod

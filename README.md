@@ -82,9 +82,28 @@ python tools/convert/compile_book.py books_src/<book> books/<book>.ovbook
 ```
 
 The compiler checks every move for legality and reports ambiguous or misplaced moves with the
-file and line. See the top of `compile_book.py` for the source format. `ocr_pdf.py` and
-`render_pages.py` help with reading a scanned PDF while writing the sources; they need the
-extra packages in `requirements-tools.txt`.
+file and line. See the top of `compile_book.py` for the source format.
+
+**Reading a scanned book.** `ocr_pdf.py` turns a scanned PDF into one text file per page with
+[Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) (`winget install
+UB-Mannheim.TesseractOCR`, plus `pip install -r requirements-tools.txt`):
+
+```powershell
+python tools/convert/ocr_pdf.py <book.pdf> work/<book>/ocr_tess
+```
+
+`check_moves.py` then tests every move sequence in that text on a board, without the app, and
+lists what needs a look at the scan: moves that fit no legal move or several, OCR slips it had
+to repair, sequences that could start from more than one position, `!`/`?` annotations, and
+a "ch" on a move that doesn't give check (often a misread digit that is still legal):
+
+```powershell
+python tools/convert/check_moves.py work/<book>/ocr_tess 71 90 --only-problems
+python tools/convert/check_moves.py --line "1 P-K4, P-QB4; 2 Kt-KB3, P-Q3"
+```
+
+Give `--book books/<book>.ovbook` (or `--from "<moves>"`) so sequences can start from positions
+already converted. `render_pages.py` renders pages as images for checking.
 
 Only convert books you own, for your own use.
 

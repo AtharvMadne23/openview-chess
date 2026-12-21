@@ -25,7 +25,22 @@ async function init() {
     premovable: { enabled: false },
     highlight: { lastMove: true, check: true },
     animation: { enabled: true, duration: 180 },
-    drawable: { enabled: true },   // right-click drag draws your own arrows
+    drawable: {
+      enabled: true,               // right-click drag draws your own arrows
+      // Every arrow the same width (chessground's pale ones are thicker), so the book's green
+      // arrow and Stockfish's pale ones differ only in colour.
+      brushes: {
+        green: { key: "g", color: "#15781B", opacity: 1, lineWidth: 10 },
+        blue: { key: "b", color: "#003088", opacity: 1, lineWidth: 10 },
+        yellow: { key: "y", color: "#e68f00", opacity: 1, lineWidth: 10 },
+        red: { key: "r", color: "#882020", opacity: 1, lineWidth: 10 },
+        purple: { key: "purple", color: "#68217a", opacity: 0.65, lineWidth: 10 },
+        paleBlue: { key: "pb", color: "#003088", opacity: 0.4, lineWidth: 10 },
+        paleGreen: { key: "pg", color: "#15781B", opacity: 0.4, lineWidth: 10 },
+        paleRed: { key: "pr", color: "#882020", opacity: 0.4, lineWidth: 10 },
+        paleGrey: { key: "pgr", color: "#4a4a4a", opacity: 0.35, lineWidth: 10 },
+      },
+    },
   });
   bindControls();
   new ResizeObserver(() => requestAnimationFrame(fitBoard)).observe($("center"));
@@ -123,7 +138,7 @@ function render(s) {
     check: s.check,
     movable: { color: s.gameOver ? undefined : s.turn, dests: new Map(Object.entries(s.dests)) },
   });
-  cg.setAutoShapes([]);
+  setShapes(mainArrow());
   $("status").textContent = s.status;
   if (sectionChanged) renderTabs();
   renderExplanation();
@@ -227,6 +242,7 @@ function renderMoves() {
       (saved ? "Your analysis" : "Your analysis (unsaved)") + `, leaving the book at ${at}`);
     box.append(head, moveGrid(state.analysis, state.branch));
   }
+  if (state.selfLinesHere) box.append(deleteHereButton());
   box.querySelector(".current")?.scrollIntoView({ block: "nearest" });
 }
 
@@ -290,6 +306,23 @@ function moveLabel(index, san) {
   return index % 2 === 0 ? `${n}.${san}` : `${n}...${san}`;
 }
 
+// Deletes every saved line of yours that continues from the position on the board (never
+// the book's moves). Shown under the move list and the variations when there are any.
+function deleteHereButton() {
+  const n = state.selfLinesHere;
+  const what = n > 1 ? `your ${n} saved lines` : "your saved line";
+  const b = el("button", "del-here", `Delete ${what} from here`);
+  b.title = "Removes the moves you saved after this position; book moves stay";
+  b.onclick = async () => {
+    if (confirm(`Delete ${what} that continue from this position? ` +
+                "The moves you saved after it, and their notes and evals, are removed. " +
+                "This can't be undone.")) {
+      render(await api.delete_lines_from(null));
+    }
+  };
+  return b;
+}
+
 function renderVariations() {
   const box = $("vars");
   box.replaceChildren();
@@ -319,22 +352,26 @@ function renderVariations() {
       row.append(mark);
       if (v.eval) row.append(el("span", "eval", v.eval));
       const del = el("button", "del", "✕");
-      del.title = "Delete this saved line";
+      const many = v.count > 1 ? `your ${v.count} saved lines` : "your saved line";
+      del.title = `Delete ${many} starting with ${prefix}${v.san}`;
       del.onclick = async (e) => {
         e.stopPropagation();
-        if (confirm("Delete this saved line from your analysis?")) {
-          render(await api.delete_line(v.lineId));
+        if (confirm(`Delete ${many} starting with ${prefix}${v.san}? This can't be undone.`)) {
+          render(await api.delete_lines_from(v.uci));
         }
       };
       row.append(del);
     }
     const [from, to] = [v.uci.slice(0, 2), v.uci.slice(2, 4)];
-    row.onmouseenter = () => cg.setAutoShapes([{ orig: from, dest: to, brush: v.kind === "self" ? "purple" : "green" }]);
-    row.onmouseleave = () => cg.setAutoShapes([]);
+    const brush = v.kind === "self" ? "purple" : v.main ? "green" : "yellow";
+    row.onmouseenter = () => cg.setAutoShapes([...boardShapes.filter((x) => x.brush !== "green"),
+                                               { orig: from, dest: to, brush }]);
+    row.onmouseleave = () => cg.setAutoShapes(boardShapes);
     row.onclick = async () => render(v.kind === "line" ? await api.play_line(v.section, v.uci)
                                                        : await api.play_variation(v.uci));
     box.append(row);
   }
+  if (state.selfLinesHere) box.append(deleteHereButton());
 }
 
 function renderSelfButton() {
@@ -425,6 +462,25 @@ async function onEval() {
   renderMoves();
 }
 
+// What the board shows when nothing is hovered; hovering a row adds to it and then restores it.
+let boardShapes = [];
+function setShapes(shapes) {
+  boardShapes = shapes;
+  cg.setAutoShapes(shapes);
+}
+
+// The book's next main-line move, as a solid green arrow, when the board is on the main line.
+// (Stockfish's suggestions are pale: the line being studied isn't always the engine's best.)
+function mainArrow() {
+  if (!state || drill) return [];
+  const line = state.mainLine, ply = state.ply;
+  const onLine = ply === 0 ? line.length > 0 : line[ply - 1] && line[ply - 1].current;
+  const next = onLine && line[ply];
+  if (!next) return [];
+  const uci = next.path.at(-1);
+  return [{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: "green" }];
+}
+
 function onEngine(p) {
   if (drill) return;
   if (!state || p.fen !== state.fen || !$("engine-on").checked) return;  // stale update
@@ -440,13 +496,17 @@ function onEngine(p) {
                el("span", "depth", "d" + line.depth));
     if (line.move) {
       const [orig, dest] = line.move;
-      row.onmouseenter = () => cg.setAutoShapes([{ orig, dest, brush: "green" }]);
-      row.onmouseleave = () => cg.setAutoShapes(shapes);
-      shapes.push({ orig, dest, brush: line.rank === 1 ? "blue" : "paleGrey" });
+      row.onmouseenter = () => cg.setAutoShapes([...mainArrow(), { orig, dest, brush: "blue" }]);
+      row.onmouseleave = () => cg.setAutoShapes(boardShapes);
+      shapes.push({ orig, dest, brush: line.rank === 1 ? "paleBlue" : "paleGrey" });
     }
     box.append(row);
   }
-  cg.setAutoShapes(shapes);
+  // The book's move, drawn last; an engine arrow on the same move is left out, so the green
+  // never comes out tinted by the pale blue underneath.
+  const main = mainArrow();
+  const same = (a) => main.some((m) => m.orig === a.orig && m.dest === a.dest);
+  setShapes([...shapes.filter((a) => !same(a)), ...main]);
   setEval(p.lines[0]);
 }
 
@@ -467,7 +527,7 @@ function setLinesNote(text) {
 async function toggleEngine() {
   const on = $("engine-on").checked;
   onEngineStatus(await api.set_engine(on));
-  if (!on) { cg.setAutoShapes([]); setEval({ mate: null, cp: 0 }); $("evaltext").textContent = ""; }
+  if (!on) { setShapes(mainArrow()); setEval({ mate: null, cp: 0 }); $("evaltext").textContent = ""; }
   else setLinesNote("Thinking…");
 }
 

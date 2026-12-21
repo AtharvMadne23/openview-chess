@@ -253,3 +253,9 @@ body.drilling #evalbar { visibility: hidden; }
   padding: 0 5px; border-radius: 3px; background: #e8e8e8; color: #222; }
 #moves .mv .ev.black { background: #1a1a1a; color: #ddd; border: 1px solid #444; }
 #moves .mv .ev.pending { background: none; color: var(--muted); border: none; }
+
+/* "Delete your saved lines from here" */
+.del-here { display: block; margin: 10px 6px 4px auto; padding: 4px 10px; font-size: 12px;
+  background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 4px;
+  cursor: pointer; }
+.del-here:hover { color: var(--losing); border-color: var(--losing); }
