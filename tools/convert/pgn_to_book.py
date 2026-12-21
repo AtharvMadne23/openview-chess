@@ -27,6 +27,8 @@ from pathlib import Path
 import chess
 import chess.pgn
 
+import ovbook
+
 NAGS = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
 SAN = r"(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h](?:x[a-h])?[1-8](?:=?[QRBN])?)[+#]?"
 NUMBERED = re.compile(r"(\d+)\s?(\.\.\.|…|\.)\s?(" + SAN + r")([!?]*)")
@@ -247,18 +249,17 @@ class Converter:
             raise ValueError(f"duplicate section ids: {dup}")
         chapters = [{"id": f"ch{i + 1}", "title": g["title"], "subtitle": g.get("subtitle", ""),
                      "sections": g["sections"]} for i, g in enumerate(groups) if g["sections"]]
-        return {"format": "openview-book", "version": 1, "id": self.spec["id"],
-                "title": self.spec["title"], "author": self.spec.get("author", ""),
-                "year": self.spec.get("year"), "page_offset": 0,
-                "variation_sections": self.spec.get("variation_sections", True),
-                "chapters": chapters}
+        return ovbook.finalize({"id": self.spec["id"], "title": self.spec["title"],
+                                "author": self.spec.get("author", ""),
+                                "year": self.spec.get("year"),
+                                "source": self.spec.get("source", ""), "chapters": chapters})
 
 
 def main() -> None:
     spec_file, out = Path(sys.argv[1]), Path(sys.argv[2])
     conv = Converter(json.loads(spec_file.read_text(encoding="utf-8")), spec_file.parent)
     book = conv.build()
-    out.write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+    ovbook.write(book, out)
     secs = sum(len(c["sections"]) for c in book["chapters"])
     print(f"OK: {len(book['chapters'])} chapters, {secs} sections, "
           f"{len(conv.positions)} positions, {conv.links} links, "

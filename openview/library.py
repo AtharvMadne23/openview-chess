@@ -1,5 +1,9 @@
 """Load processed books (.ovbook) and navigate their move trees.
 
+Every course, whatever it was converted from, is in the same format (docs/ovbook-format.md).
+Sections are named lines of one repertoire: a move into another section's line moves you
+into that section, and lines that leave a position are offered as its variations.
+
 A position inside a section is identified by its *path*: the list of UCI moves from
 the start position. In every node's `children`, the first child is the book's main
 line and the others are the book's variations.
@@ -8,6 +12,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+
+FORMAT_VERSION = 2   # tools/convert/ovbook.py writes this version
 
 
 class Section:
@@ -22,7 +28,9 @@ class Section:
         self.intro = data.get("intro", "")
         self.outro = data.get("outro", "")
         self.root = {"children": data.get("moves", [])}
-        self.branch = 0          # where this line leaves an earlier one (variation_sections books)
+        # Where the section opens: the position it's about, on its main line (see
+        # docs/ovbook-format.md). Arriving in the section always lands here.
+        self.start = int(data.get("start", 0))
         self._main: list[str] | None = None
 
     @property
@@ -65,15 +73,16 @@ class Book:
     def __init__(self, data: dict, file: Path):
         if data.get("format") != "openview-book":
             raise ValueError(f"{file.name} is not an OpenView book")
+        if data.get("version") != FORMAT_VERSION:
+            raise ValueError(f"{file.name} is format version {data.get('version')}, this app "
+                             f"reads version {FORMAT_VERSION}: rebuild it with tools/convert")
         self.file = file
         self.id = data["id"]
         self.title = data["title"]
         self.author = data.get("author", "")
         self.year = data.get("year")
+        self.source = data.get("source", "")
         self.page_offset = data.get("page_offset", 0)
-        # Sections that are named lines of one repertoire (a study's chapters): each opens
-        # where it leaves an earlier line, and they show up as each other's variations.
-        self.variation_sections = bool(data.get("variation_sections", False))
         self.chapters = []
         self.sections: dict[str, Section] = {}
         for ch in data["chapters"]:
@@ -84,18 +93,6 @@ class Book:
                 chapter["sections"].append(section)
                 self.sections[section.id] = section
             self.chapters.append(chapter)
-        if self.variation_sections:
-            seen: list[list[str]] = []
-            for section in self.sections.values():
-                line = section.main_line()
-                best = 0
-                for other in seen:
-                    n = 0
-                    while n < min(len(line), len(other)) and line[n] == other[n]:
-                        n += 1
-                    best = max(best, n)
-                section.branch = best if best < len(line) else 0
-                seen.append(line)
 
     def lines_from(self, path: list[str], exclude: "Section") -> list[tuple[str, list["Section"]]]:
         """Other sections whose main line passes through `path`, grouped by their next move."""

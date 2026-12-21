@@ -14,6 +14,7 @@ Position model, per section:
 from __future__ import annotations
 
 import json
+import re
 import sys
 import threading
 
@@ -37,6 +38,32 @@ def _line_payload(line: Line) -> dict:
         "move": [chess.square_name(first.from_square), chess.square_name(first.to_square)]
         if first else None,
     }
+
+
+def _line_name(group: list) -> str:
+    """What the Variations tab calls the sections whose main lines start with one move:
+    the opening's name, or a short list ("Giuoco Piano, Evans Gambit and 3 more")."""
+    def named(chapter: str) -> bool:      # a study's chapter names a line; "Chapter II" doesn't
+        return not re.match(r"chapter\b", chapter, re.I)
+
+    def label(s, collapse: bool) -> str:
+        title = re.sub(r",?\s*\bpart \d+$", "", s.title, flags=re.I).strip(" ,")
+        chapter = s.chapter["title"]
+        if collapse and named(chapter):
+            return chapter
+        head = title.split(":")[0].strip() if collapse else title
+        if not head:
+            return chapter
+        return f"{chapter}: {head}" if named(chapter) and chapter not in head else head
+
+    labels = list(dict.fromkeys(label(s, False) for s in group))
+    if len(labels) > 1:
+        heads = list(dict.fromkeys(label(s, True) for s in group))
+        if len(heads) < len(labels):
+            labels = heads
+    if len(labels) <= 3:
+        return " / ".join(labels)
+    return f"{labels[0]}, {labels[1]} and {len(labels) - 2} more"
 
 
 class Api:
@@ -78,17 +105,16 @@ class Api:
             saved = self._session["sections"].get(self._section.key)
             self._line, self._analysis, self._activated = self._section.main_line(), [], False
             self._pos = []
-            # Coming back to a section always starts at its base position: move 1, or for
-            # a named line the point where it leaves the line it varies from. Your
+            # Coming back to a section always starts at its base position: the position the
+            # section is about (its `start`, see docs/ovbook-format.md). Your
             # exploration stays in memory (the analysis block and fork marks), it just
             # isn't where the board lands.
             if saved and "pos" in saved:
                 self._analysis = saved.get("analysis", [])
                 self._activated = saved.get("activated", False)
             main = self._section.main_line()
-            base = self._section.branch if book.variation_sections else 0
             self._line = main
-            self._set_path(main[:base])
+            self._set_path(main[:self._section.start])
             self._session["current"] = [book_id, section_id]
             self._position_changed()
             return self._state()
@@ -205,7 +231,7 @@ class Api:
         """In a book of named lines, a move that leaves this section's tree but follows
         another section moves you into that section, at the same position."""
         book = self._section.book
-        if not book.variation_sections or self._in_book(path) \
+        if self._in_book(path) \
                 or self._study().is_saved(self._section.id, path):
             return False
         other = book.section_with(path, self._section)
@@ -405,7 +431,6 @@ class Api:
             "variations": self._variations(path, board),
             "explanation": self._explanation(path),
             "self": self._self_state(path),
-            "branchStart": section.branch if section.book.variation_sections else 0,
             "evalPending": bool(self._eval_timer) and self._engine_on,
             "enteredLine": self.__dict__.pop("_entered_line", False),
             "noteEnabled": noted,
@@ -455,19 +480,15 @@ class Api:
             out.append({"uci": child["uci"], "san": child["san"], "nag": child.get("nag", ""),
                         "kind": "book", "main": i == 0})
         listed = {v["uci"] for v in out}
-        if section.book.variation_sections:
-            for uci, group in section.book.lines_from(path, section):
-                if uci in listed:
-                    continue
-                listed.add(uci)
-                first = group[0]
-                same_chapter = all(g.chapter is first.chapter for g in group)
-                name = first.chapter["title"] if len(group) > 1 and same_chapter \
-                    else f"{first.chapter['title']}: {first.title}" \
-                    if first.title != first.chapter["title"] else first.title
-                out.append({"uci": uci, "san": board.san(chess.Move.from_uci(uci)),
-                            "kind": "line", "main": False, "section": first.id, "name": name,
-                            "count": len(group)})
+        for uci, group in section.book.lines_from(path, section):   # other sections' lines
+            if uci in listed:
+                continue
+            listed.add(uci)
+            first = group[0]
+            name = _line_name(group)
+            out.append({"uci": uci, "san": board.san(chess.Move.from_uci(uci)),
+                        "kind": "line", "main": False, "section": first.id, "name": name,
+                        "count": len(group)})
         through = [l for l in study.lines_through(section.id, path) if len(l["path"]) > len(path)]
         for l in through:
             uci = l["path"][len(path)]

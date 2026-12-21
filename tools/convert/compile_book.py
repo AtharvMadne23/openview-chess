@@ -35,10 +35,11 @@ from pathlib import Path
 
 import chess
 
+import ovbook
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from descriptive import NotationError, Origins, is_san, resolve, split_annotation  # noqa: E402
 
-FORMAT_VERSION = 1
 
 
 class SourceError(Exception):
@@ -361,11 +362,10 @@ def compile_book(src_dir: Path, out_file: Path) -> dict:
                         | {"sections": sections})
     if problems:
         raise SourceError("\n".join(problems))
-    book = {"format": "openview-book", "version": FORMAT_VERSION,
-            **{k: spec[k] for k in ("id", "title", "author", "year", "page_offset") if k in spec},
-            "chapters": chapters}
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+    book = ovbook.finalize({**{k: spec[k] for k in ("id", "title", "author", "year", "source",
+                                                     "page_offset") if k in spec},
+                            "chapters": chapters})
+    ovbook.write(book, out_file)
     return stats
 
 

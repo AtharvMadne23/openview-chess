@@ -55,9 +55,11 @@ the program.
 
 ## Books
 
-Books live in `books\` as `.ovbook` files (JSON: chapters, sections, and a move tree per
-section with the text attached to positions). The app reads them as they are; it never reads
-PDFs. **Books aren't included in this repository**: they're the content of published,
+Books live in `books\` as `.ovbook` files: one standard format for every course, whatever it
+was made from (chapters, sections, and a move tree per section with the text attached to
+positions). It's described in [docs/ovbook-format.md](docs/ovbook-format.md); every converter
+ends by passing its result through `tools/convert/ovbook.py`, which checks it. The app reads
+the files as they are; it never reads PDFs. **Books aren't included in this repository**: they're the content of published,
 copyrighted books and courses, so they're shared separately. Put the `.ovbook` files you
 receive into `books\`, or make your own with the tools below.
 
