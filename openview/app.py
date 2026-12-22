@@ -546,10 +546,20 @@ class Api:
             out.append({"uci": uci, "san": board.san(chess.Move.from_uci(uci)),
                         "kind": "line", "main": False, "section": first.id, "name": name,
                         "count": len(group)})
-        # moves where a named variation (another section) begins: shown with a V arrow
+        # moves that turn off into a named variation (another section): shown with a V
+        # arrow. Never the main line, the moves that lead to this section's own position, or
+        # moves into the openings it belongs to: those are the way here, not a turn off it.
+        book, own = section.book, section.start_path()
+        ancestors, up = set(), book.parent.get(section.id)
+        while up:
+            ancestors.add(up)
+            up = book.parent.get(up)
         for v in out:
-            entered = section.book.entering(path + [v["uci"]], section)
-            if entered:
+            nxt = path + [v["uci"]]
+            if v.get("main") or own[:len(nxt)] == nxt:
+                continue
+            entered = book.entering(nxt, section)
+            if entered and entered.id not in ancestors:
                 v["enters"] = {"section": entered.id, "name": entered.title}
         through = [l for l in study.lines_through(section.id, path) if len(l["path"]) > len(path)]
         for l in through:

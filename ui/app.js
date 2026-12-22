@@ -530,25 +530,21 @@ function setShapes(shapes) {
 
 // The book's next main-line move, as a solid green arrow, when the board is on the main line.
 // (Stockfish's suggestions are pale: the line being studied isn't always the engine's best.)
-// Moves that begin a named variation (another section of the book) get a yellow arrow with a
-// V in its head; when that move is the main line's, the green arrow carries the V instead.
+// Moves that turn off into a named variation (another section of the book) get a yellow
+// arrow with a V in its head, beside the main line's green arrow.
 function mainArrow() {
   if (!state || drill) return [];
   const line = state.mainLine, ply = state.ply;
   const onLine = ply === 0 ? line.length > 0 : line[ply - 1] && line[ply - 1].current;
   const next = onLine && line[ply];
   const mainUci = next ? next.path.at(-1) : null;
-  const V = { text: "V", fill: "#e68f00" };
   const shapes = [];
   for (const v of state.variations || []) {
     if (!v.enters || v.uci === mainUci) continue;
-    shapes.push({ orig: v.uci.slice(0, 2), dest: v.uci.slice(2, 4), brush: "yellow", label: V });
+    shapes.push({ orig: v.uci.slice(0, 2), dest: v.uci.slice(2, 4), brush: "yellow",
+                  label: { text: "V", fill: "#e68f00" } });
   }
-  if (mainUci) {
-    const entering = (state.variations || []).some((v) => v.uci === mainUci && v.enters);
-    shapes.push({ orig: mainUci.slice(0, 2), dest: mainUci.slice(2, 4), brush: "green",
-                  ...(entering ? { label: V } : {}) });
-  }
+  if (mainUci) shapes.push({ orig: mainUci.slice(0, 2), dest: mainUci.slice(2, 4), brush: "green" });
   return shapes;
 }
 
