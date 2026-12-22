@@ -308,16 +308,16 @@ function moveGrid(moves, start) {
     if (i % 2 === 0) grid.append(el("div", "num", `${i / 2 + 1}.`));
     else if (k === 0) grid.append(el("div", "num", `${(i + 1) / 2}...`), el("div", "gap"));
     const mv = el("div", "mv " + m.kind + (m.current ? " current" : ""), m.san + (m.nag || ""));
-    // Your analysis: Stockfish's eval once it has looked at the position for 5 seconds.
+    // Your analysis: Stockfish's eval, worked out in the background to depth 20.
     if (m.kind !== "book") {
       if (m.eval) {
         const white = !m.eval.startsWith("-") && !m.eval.startsWith("#-");
         const ev = el("span", "ev" + (white ? "" : " black"), m.eval);
-        ev.title = "Stockfish after 5 seconds (from White's side)";
+        ev.title = "Stockfish, depth 20, evaluated in the background (from White's side)";
         mv.append(ev);
       } else if (m.current && state.evalPending) {
         const ev = el("span", "ev pending", "…");
-        ev.title = "Stockfish is thinking (5 seconds)";
+        ev.title = "Stockfish is evaluating this position in the background";
         mv.append(ev);
       }
     }
@@ -512,7 +512,7 @@ function onEngineStatus(st) {
   else if (!st.on) setLinesNote("Engine off");
 }
 
-// An analysis position's 5-second eval is ready: redraw the move list with it.
+// A background eval of an analysis position is ready: redraw the move list with it.
 async function onEval() {
   if (drill) return;
   const s = await api.get_state();

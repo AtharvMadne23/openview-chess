@@ -21,13 +21,19 @@ import threading
 import chess
 import webview
 
-from .engine import Engine, Line, LiveAnalysis
+from .engine import BackgroundEvaluator, Engine, Line, LiveAnalysis
 from .library import Book, Section, load_library
 from .paths import app_dir, user_data_dir
 from .study import Study, write_json
 
 LOSING_CP = 150   # a saved line is "losing" when the side that left the book is this far behind
-EVAL_SECONDS = 5  # your analysis shows the engine's eval once it has thought this long
+EVAL_DEPTH = 20   # your analysis positions are evaluated in the background to this depth
+
+
+def _is_losing(branch: int, cp: int | None, mate: int | None) -> bool:
+    """Is the side that left the book (White if `branch` is even) clearly worse?"""
+    sign = 1 if branch % 2 == 0 else -1
+    return (mate is not None and mate * sign < 0) or (cp is not None and cp * sign <= -LOSING_CP)
 
 
 def _line_payload(line: Line) -> dict:
@@ -85,10 +91,11 @@ class Api:
         self._engine_on = True
         self._engine_status = {"state": "starting", "name": "", "message": ""}
         self._latest: tuple[str, list[Line]] = ("", [])
-        # Evals of your analysis positions, (section id, path) -> "+0.35". Saved positions
-        # also go to the study file; the rest are dropped with the exploration on close.
-        self._evals: dict[tuple[str, tuple[str, ...]], str] = {}
-        self._eval_timer: threading.Timer | None = None
+        # Evals of your analysis positions, (section id, path) -> {"text", "depth", "cp",
+        # "mate"}. Saved positions also go to the study file; the rest are dropped with the
+        # exploration on close.
+        self._evals: dict[tuple[str, tuple[str, ...]], dict] = {}
+        self._bg: BackgroundEvaluator | None = None
         self._forget_unsaved()
         self._open_initial_section()
 
@@ -319,37 +326,68 @@ class Api:
 
     def _save_line(self, path: list[str]) -> None:
         # Only the line leading to this position is saved, never other sidelines tried.
+        section, study = self._section, self._study()
         branch = next(i for i in range(len(path)) if not self._known(path[: i + 1]))
         cp, mate, text = self._evaluate(path)
-        sign = 1 if branch % 2 == 0 else -1          # +1 when White left the book
-        losing = (mate is not None and mate * sign < 0) or \
-                 (cp is not None and cp * sign <= -LOSING_CP)
         # The line joins the Variations list; the book's main line stays as it is.
-        self._study().save_line(self._section.id, path, branch, losing, text)
+        study.save_line(section.id, path, branch, _is_losing(branch, cp, mate), text)
         for i in range(branch + 1, len(path) + 1):
-            found = self._evals.get((self._section.id, tuple(path[:i])))
+            found = self._evals.get((section.id, tuple(path[:i])))
             if found:
-                self._study().set_eval(self._section.id, path[:i], found)
+                study.set_eval(section.id, path[:i], found)
+            self._request_eval(section, path[:i], urgent=i == len(path))
 
     def _evaluate(self, path: list[str]) -> tuple[int | None, int | None, str]:
-        """Engine score of the position, from White's side: (centipawns, mate, text)."""
+        """The best eval to hand for the position, from White's side: (cp, mate, text).
+        A shallow one is replaced once the background evaluation reaches EVAL_DEPTH."""
         board = self._board(path)
         if board.is_checkmate():
             return None, (-1 if board.turn == chess.WHITE else 1), "#"
         if board.is_game_over():
             return 0, None, "0.00"
+        entry = self._eval_entry(self._section, path)
         fen, lines = self._latest
-        if fen == board.fen() and lines and lines[0].depth >= 14:
-            best = lines[0]
-        elif self._engine is not None:
-            if self._live:
-                self._live.stop()
-            best = self._engine.analyse(board, seconds=1.5, multipv=1)[0]
-            if self._live and self._engine_on:
-                self._live.start(board)
-        else:
-            return None, None, ""
-        return best.score_cp, best.mate, best.score_text()
+        live = lines[0] if fen == board.fen() and lines else None
+        if live and (not entry or live.depth > entry["depth"]):
+            return live.score_cp, live.mate, live.score_text()
+        if entry:
+            return entry["cp"], entry["mate"], entry["text"]
+        return None, None, ""
+
+    # ---- background evals of analysis positions ----
+
+    def _eval_entry(self, section: Section, path: list[str]) -> dict | None:
+        return self._evals.get((section.id, tuple(path))) or \
+            self._study_for(section.book).eval_entry(section.id, path)
+
+    def _request_eval(self, section: Section, path: list[str], urgent: bool) -> None:
+        if self._bg is None or not self._engine_on or not path or section.node(path) is not None:
+            return
+        found = self._eval_entry(section, path)
+        if found and found["depth"] >= EVAL_DEPTH:
+            return
+        board = self._board(path)
+        if board.is_game_over():
+            return
+        self._bg.request((section, tuple(path)), board, self._on_bg_eval, urgent)
+
+    def _on_bg_eval(self, key, line: Line) -> None:
+        section, path = key
+        entry = {"text": line.score_text(), "depth": line.depth,
+                 "cp": line.score_cp, "mate": line.mate}
+        with self._lock:
+            old = self._eval_entry(section, list(path))
+            if old and old["depth"] >= entry["depth"]:
+                return
+            self._evals[(section.id, path)] = entry
+            study = self._study_for(section.book)
+            if study.is_saved(section.id, list(path)):
+                study.set_eval(section.id, list(path), entry)
+                study.update_line_eval(section.id, list(path), entry["text"],
+                                       lambda branch: _is_losing(branch, line.score_cp, line.mate))
+            current = section is self._section
+        if current:
+            self._push("onEval", {"path": list(path), "eval": entry["text"]})
 
     def delete_line(self, line_id: str) -> dict:
         with self._lock:
@@ -449,7 +487,8 @@ class Api:
             "self": self._self_state(path),
             "selfLinesHere": sum(1 for l in self._study().lines_through(section.id, path)
                                  if len(l["path"]) > len(path)),
-            "evalPending": bool(self._eval_timer) and self._engine_on,
+            "evalPending": bool(self._bg) and self._engine_on and
+                           self._bg.pending((section, tuple(path))),
             "enteredLine": self.__dict__.pop("_entered_line", False),
             "noteEnabled": noted,
             "note": study.note(section.id, path) if noted else "",
@@ -573,42 +612,26 @@ class Api:
                 with self._lock:
                     self._position_changed()      # restarts the search and the eval timer
             else:
-                if self._eval_timer:
-                    self._eval_timer.cancel()
-                    self._eval_timer = None
                 self._live.stop()
         return self.engine_status()
 
     def _position_changed(self) -> None:
         self._remember()
-        if self._eval_timer:
-            self._eval_timer.cancel()
-            self._eval_timer = None
         if self._live and self._engine_on:
-            board = self._board()
-            self._live.start(board)
-            path = list(self._pos)
-            if path and not self._in_book(path) and not self._eval_for(path):
-                self._eval_timer = threading.Timer(
-                    EVAL_SECONDS, self._capture_eval, (self._section, path, board.fen()))
-                self._eval_timer.daemon = True
-                self._eval_timer.start()
+            self._live.start(self._board())
+            # saved lines' positions without a full-depth eval wait behind the current one
+            section = self._section
+            for line in self._study().lines:
+                if line["section"] == section.id:
+                    for i in range(line["branch"] + 1, len(line["path"]) + 1):
+                        self._request_eval(section, line["path"][:i], urgent=False)
+            if self._pos and not self._in_book(self._pos):
+                self._request_eval(section, list(self._pos), urgent=True)
 
     def _eval_for(self, path: list[str]) -> str:
         section = self._section
-        return self._evals.get((section.id, tuple(path))) or             self._study().eval_of(section.id, path)
-
-    def _capture_eval(self, section, path: list[str], fen: str) -> None:
-        """EVAL_SECONDS after arriving on an analysis position: keep the engine's eval."""
-        with self._lock:
-            latest_fen, lines = self._latest
-            if section is not self._section or self._pos != path or latest_fen != fen or not lines:
-                return
-            text = lines[0].score_text()
-            self._evals[(section.id, tuple(path))] = text
-            if self._study().is_saved(section.id, path):
-                self._study().set_eval(section.id, path, text)
-        self._push("onEval", {"path": path, "eval": text})
+        found = self._eval_entry(section, path)
+        return found["text"] if found else ""
 
     def _cached_lines(self, board: chess.Board) -> dict | None:
         """Lines already found for this position, so the panel shows them at once."""
@@ -628,6 +651,7 @@ class Api:
             self._engine_status = {"state": "error", "name": "", "message": str(exc)}
         else:
             self._live = LiveAnalysis(self._engine, self._on_lines)
+            self._bg = BackgroundEvaluator(depth=EVAL_DEPTH)
             self._engine_status = {"state": "ready", "name": self._engine.name, "message": ""}
         self._push("onEngineStatus", self.engine_status())
         with self._lock:
@@ -643,8 +667,8 @@ class Api:
                 pass  # window closing
 
     def _shutdown(self) -> None:
-        if self._eval_timer:
-            self._eval_timer.cancel()
+        if self._bg:
+            self._bg.close()
         self._remember()
         self._forget_unsaved()
         if self._live:

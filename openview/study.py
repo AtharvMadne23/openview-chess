@@ -5,7 +5,8 @@ One JSON file per book in the user data folder:
 
     {"lines": [{"id", "section", "path": [uci...], "branch": 7, "losing": false,
                 "eval": "+0.35", "created": "..."}],
-     "notes": {"<section>|<uci path>": "text"}}
+     "notes": {"<section>|<uci path>": "text"},
+     "evals": {"<section>|<uci path>": {"text": "+0.35", "depth": 20, "cp": 35, "mate": null}}}
 
 `path` is the whole line from the start position; `branch` is the index of its first
 move that isn't in the book (where the self-analysis begins).
@@ -38,7 +39,8 @@ class Study:
                 file.rename(file.with_suffix(".corrupt.json"))  # keep it, start fresh
         self.lines: list[dict] = data.get("lines", [])
         self.notes: dict[str, str] = data.get("notes", {})
-        self.evals: dict[str, str] = data.get("evals", {})   # 5-second engine evals
+        # engine evals of analysis positions (older files hold just the text, depth unknown)
+        self.evals: dict[str, dict | str] = data.get("evals", {})
 
     def save(self) -> None:
         write_json(self.file, {"lines": self.lines, "notes": self.notes, "evals": self.evals})
@@ -112,12 +114,29 @@ class Study:
     def _key(section: str, path: list[str]) -> str:
         return f"{section}|{' '.join(path)}"
 
-    def eval_of(self, section: str, path: list[str]) -> str:
-        return self.evals.get(self._key(section, path), "")
+    def eval_entry(self, section: str, path: list[str]) -> dict | None:
+        found = self.evals.get(self._key(section, path))
+        if isinstance(found, str):
+            return {"text": found, "depth": 0, "cp": None, "mate": None}
+        return found
 
-    def set_eval(self, section: str, path: list[str], text: str) -> None:
-        self.evals[self._key(section, path)] = text
+    def eval_of(self, section: str, path: list[str]) -> str:
+        found = self.eval_entry(section, path)
+        return found["text"] if found else ""
+
+    def set_eval(self, section: str, path: list[str], entry: dict) -> None:
+        self.evals[self._key(section, path)] = entry
         self.save()
+
+    def update_line_eval(self, section: str, path: list[str], text: str, losing) -> None:
+        """A deeper eval of where saved lines end: `losing(branch)` says if it's losing."""
+        changed = False
+        for line in self.lines:
+            if line["section"] == section and line["path"] == list(path):
+                line.update(eval=text, losing=losing(line["branch"]))
+                changed = True
+        if changed:
+            self.save()
 
     def note(self, section: str, path: list[str]) -> str:
         return self.notes.get(self._key(section, path), "")

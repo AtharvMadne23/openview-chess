@@ -184,3 +184,71 @@ class LiveAnalysis:
                         self._on_update(board, lines)
         except chess.engine.AnalysisComplete:
             pass
+
+
+class BackgroundEvaluator:
+    """A second, small Stockfish that evaluates positions one at a time to a fixed depth,
+    newest request first, calling callback(key, line) with each result. It never touches
+    the live analysis on screen, so you can move on while it works."""
+
+    def __init__(self, depth: int = 20, max_seconds: float = 20, threads: int = 2,
+                 hash_mb: int = 64):
+        self.depth = depth
+        self._max_seconds = max_seconds
+        self._threads, self._hash = threads, hash_mb
+        self._jobs: "OrderedDict[object, tuple[chess.Board, Callable]]" = OrderedDict()
+        self._running = None
+        self._cond = threading.Condition()
+        self._closed = False
+        self._engine: Engine | None = None
+        threading.Thread(target=self._work, daemon=True).start()
+
+    def request(self, key, board: chess.Board, callback: Callable, urgent: bool = True) -> None:
+        """Queue a position. Urgent ones (the position you're on) go first; the others wait
+        behind everything already queued."""
+        with self._cond:
+            if key == self._running:
+                return
+            if key not in self._jobs:
+                self._jobs[key] = (board.copy(), callback)
+            self._jobs.move_to_end(key, last=urgent)
+            self._cond.notify()
+
+    def pending(self, key) -> bool:
+        with self._cond:
+            return key == self._running or key in self._jobs
+
+    def _work(self) -> None:
+        while True:
+            with self._cond:
+                while not self._jobs and not self._closed:
+                    self._cond.wait()
+                if self._closed:
+                    return
+                key, (board, callback) = self._jobs.popitem(last=True)
+                self._running = key
+            try:
+                if self._engine is None:
+                    self._engine = Engine(threads=self._threads, hash_mb=self._hash)
+                line = self._engine.analyse(board, seconds=self._max_seconds, depth=self.depth,
+                                            multipv=1)[0]
+            except Exception:
+                line = None                       # engine gone (closing) or failed
+            with self._cond:
+                self._running = None
+            if line is not None:
+                try:
+                    callback(key, line)
+                except Exception:
+                    pass
+
+    def close(self) -> None:
+        with self._cond:
+            self._closed = True
+            self._jobs.clear()
+            self._cond.notify_all()
+        if self._engine:
+            try:
+                self._engine.close()
+            except Exception:
+                pass
