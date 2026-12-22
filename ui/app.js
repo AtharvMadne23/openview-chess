@@ -177,6 +177,8 @@ function render(s) {
   setShapes(mainArrow());
   $("status").textContent = s.status;
   if (sectionChanged) renderTabs();
+  if (lastSectionKey !== null && s.book + "/" + s.section !== lastSectionKey) pulseHeading();
+  lastSectionKey = s.book + "/" + s.section;
   renderExplanation();
   renderMoves();
   renderVariations();
@@ -191,9 +193,22 @@ function render(s) {
   if ($("engine-on").checked && engineReady) setLinesNote(s.gameOver ? "Game over" : "Thinking…");
 }
 
+// Entering another opening lights the heading up yellow for a moment.
+let lastSectionKey = null;
+function pulseHeading() {
+  const h = document.querySelector("#explain > header");
+  h.classList.remove("entered");
+  void h.offsetWidth;            // restart the animation if it's still running
+  h.classList.add("entered");
+}
+
 function renderExplanation() {
   const ex = state.explanation;
-  $("heading").textContent = state.heading;
+  // "Sicilian Defense: 1.e4 c5" -> the name large, its moves on a line below
+  const head = $("heading"), cut = state.heading.lastIndexOf(": ");
+  const named = cut > 0 && /\d\./.test(state.heading.slice(cut));
+  head.replaceChildren(el("span", "name", named ? state.heading.slice(0, cut) : state.heading));
+  if (named) head.append(el("span", "moves", state.heading.slice(cut + 2)));
   const ref = $("page-ref");
   ref.hidden = !ex.bookPage;
   ref.textContent = ex.bookPage ? `Book p. ${ex.bookPage}` : "";
