@@ -51,7 +51,9 @@ async function init() {
     $("explain-body").replaceChildren(el("p", "empty",
       "Copy .ovbook files into the books folder next to OpenView.py, then restart the app."));
   }
-  render(await api.get_state());
+  const first = await api.get_state();
+  faceSide(first);
+  render(first);
   onEngineStatus(await api.engine_status());
 }
 
@@ -146,8 +148,16 @@ function scrollTabs(dir) {
   bar.scrollBy({ left: dir * bar.clientWidth * 0.7, behavior: "smooth" });
 }
 
+// Opening a section yourself (the top bar, or the app starting in one) turns the board to the
+// side it's played from. Arriving in one from a move or a variation keeps the board as it is.
 async function openSection(bookId, sectionId) {
-  render(await api.open_section(bookId, sectionId));
+  const s = await api.open_section(bookId, sectionId);
+  faceSide(s);
+  render(s);
+}
+
+function faceSide(s) {
+  if (!drill && s && !s.empty && s.side && orientation !== s.side) flip();
 }
 
 // ================= main render =================
@@ -666,7 +676,7 @@ function startDrill(mode) {
   $("drill-panel").hidden = false;
   $("drill-mode").textContent = mode === "side"
     ? (data.side === "white" ? "White only" : "Black only") : "Both colors";
-  const want = mode === "side" ? data.side : "white";
+  const want = data.side;               // either mode: from the side the opening is played by
   if (orientation !== want) flip();
   cg.setAutoShapes([]);
   drillMsg(mode === "side" && data.side === "black" ? "The book plays White. Your move as Black follows."

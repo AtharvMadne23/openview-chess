@@ -434,7 +434,7 @@ class Api:
         outcome = board.outcome()
         noted = self._noteable(path)
         return {
-            "book": section.book.id, "section": section.id,
+            "book": section.book.id, "section": section.id, "side": section.side,
             "heading": section.heading or section.title,
             "fen": board.fen(), "turn": "white" if board.turn else "black",
             "dests": dests, "check": board.is_check(), "gameOver": outcome is not None,
