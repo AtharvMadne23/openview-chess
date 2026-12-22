@@ -22,7 +22,7 @@ async function init() {
   cg = Chessground($("board"), {
     orientation,
     movable: { free: false, showDests: true, events: { after: onUserMove } },
-    premovable: { enabled: false },
+    premovable: { enabled: true, showDests: true },   // only reachable in a drill, while the book replies
     highlight: { lastMove: true, check: true },
     animation: { enabled: true, duration: 180 },
     drawable: {
@@ -709,10 +709,15 @@ function drillShow() {
   const pos = data.positions[ply];
   const done = ply >= data.moves.length;
   const mine = !done && drillMine(ply);
+  // While the book is about to reply you can premove; it plays as soon as the reply lands.
+  const premove = !done && !mine && drill.mode !== "both";
   cg.set({
     fen: pos.fen, turnColor: pos.turn, lastMove: pos.lastMove || undefined, check: pos.check,
-    movable: { color: mine ? pos.turn : undefined, dests: new Map(Object.entries(pos.dests)) },
+    movable: { color: mine ? pos.turn : premove ? drill.color : undefined,
+               dests: new Map(Object.entries(pos.dests)) },
   });
+  if (mine) cg.playPremove();
+  else if (!premove) cg.cancelPremove();
   $("status").textContent = done ? "Line complete" : mine ? `Your move (${pos.turn})` : "Book to move";
   drillProgress();
   drillAnnotation();
@@ -734,6 +739,7 @@ function drillMove(orig, dest) {
   drill.mistakes++;
   drill.streak = 0;
   drill.hideUntil = Math.max(drill.hideUntil, ply);
+  cg.cancelPremove();
   cg.set({ movable: { color: undefined } });
   flashBoard();
   const back = Math.min(DRILL_BACK[drill.mode], ply);
@@ -803,6 +809,7 @@ function flashBoard() {
 
 async function exitDrill() {
   clearTimeout(drillTimer);
+  cg.cancelPremove();
   drill = null;
   document.body.classList.remove("drilling");
   $("drill-panel").hidden = true;
