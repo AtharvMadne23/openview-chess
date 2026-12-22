@@ -85,7 +85,7 @@ button:disabled { cursor: default; opacity: .5; }
 #heading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 #heading .name { font-size: 22px; font-weight: 700; line-height: 1.2; color: #f3f3f3; }
 #heading .moves { font-size: 14px; font-weight: 500; color: #d8d8d8; }
-#explain > header.entered { animation: entered 1.6s ease-out 2; }
+#explain > header.entered { animation: entered 2.6s ease-out 1; }
 @keyframes entered {
   0% { background-color: rgba(230,143,0,.42); box-shadow: inset 0 0 0 1px rgba(240,181,74,.7); }
   100% { background-color: transparent; box-shadow: inset 0 0 0 1px transparent; }
