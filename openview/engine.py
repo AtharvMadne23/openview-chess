@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from collections import OrderedDict
 import threading
 import time
 from collections.abc import Callable
@@ -90,9 +91,20 @@ class Engine:
         self.close()
 
 
+def position_key(board: chess.Board) -> str:
+    """The position without the move counters: the same position reached by another order
+    of moves, or again later, has the same key."""
+    return " ".join(board.fen().split()[:4])
+
+
 class LiveAnalysis:
     """Analyse a position until told otherwise, calling on_update(board, lines) as the
-    search deepens. Starting a new position stops the previous search."""
+    search deepens. Starting a new position stops the previous search.
+
+    The deepest lines found for each position are kept, so coming back to one shows them at
+    once; the search there carries on, and only reports again once it goes deeper."""
+
+    CACHE_SIZE = 20000
 
     def __init__(self, engine: Engine, on_update: Callable[[chess.Board, list[Line]], None],
                  interval: float = 0.3):
@@ -102,6 +114,24 @@ class LiveAnalysis:
         self._lock = threading.Lock()
         self._current = None   # running SimpleAnalysisResult
         self._thread = None
+        self._cache: "OrderedDict[str, list[Line]]" = OrderedDict()   # position -> deepest lines
+
+    @staticmethod
+    def _depth(lines: list[Line]) -> int:
+        return min((l.depth for l in lines), default=0)
+
+    def cached(self, board: chess.Board) -> list[Line] | None:
+        """The deepest lines found so far for this position, if it has been analysed."""
+        with self._lock:
+            return self._cache.get(position_key(board))
+
+    def _keep(self, board: chess.Board, lines: list[Line]) -> None:
+        key = position_key(board)
+        with self._lock:
+            self._cache[key] = lines
+            self._cache.move_to_end(key)
+            while len(self._cache) > self.CACHE_SIZE:
+                self._cache.popitem(last=False)
 
     def start(self, board: chess.Board, multipv: int = 3) -> None:
         self.stop()
@@ -109,6 +139,9 @@ class LiveAnalysis:
         if board.is_game_over():
             self._on_update(board, [])
             return
+        known = self.cached(board)
+        if known:
+            self._on_update(board, known)
         with self._lock:
             self._current = self._engine._start_analysis(board, multipv)
             self._thread = threading.Thread(target=self._run, args=(self._current, board, multipv),
@@ -129,6 +162,8 @@ class LiveAnalysis:
         last_rank = min(multipv, board.legal_moves.count())
         by_rank: dict[int, Line] = {}
         last_sent = 0.0
+        known = self.cached(board)
+        shown = self._depth(known) if known and len(known) >= last_rank else 0
         try:
             for info in result:
                 if "pv" not in info or "score" not in info:
@@ -140,8 +175,12 @@ class LiveAnalysis:
                                      moves=info["pv"], pv_san=board.variation_san(info["pv"]))
                 now = time.monotonic()
                 if rank == last_rank and now - last_sent >= self._interval:
-                    last_sent = now
+                    lines = [by_rank[r] for r in sorted(by_rank)]
+                    if self._depth(lines) <= shown:
+                        continue                 # not yet past what was found here before
+                    last_sent, shown = now, self._depth(lines)
+                    self._keep(board, lines)
                     if self._current is result:  # ignore a search we've moved on from
-                        self._on_update(board, [by_rank[r] for r in sorted(by_rank)])
+                        self._on_update(board, lines)
         except chess.engine.AnalysisComplete:
             pass

@@ -435,6 +435,7 @@ class Api:
         noted = self._noteable(path)
         return {
             "book": section.book.id, "section": section.id, "side": section.side,
+            "engineLines": self._cached_lines(board),
             "heading": section.heading or section.title,
             "fen": board.fen(), "turn": "white" if board.turn else "black",
             "dests": dests, "check": board.is_check(), "gameOver": outcome is not None,
@@ -608,6 +609,13 @@ class Api:
             if self._study().is_saved(section.id, path):
                 self._study().set_eval(section.id, path, text)
         self._push("onEval", {"path": path, "eval": text})
+
+    def _cached_lines(self, board: chess.Board) -> dict | None:
+        """Lines already found for this position, so the panel shows them at once."""
+        lines = self._live.cached(board) if self._live and self._engine_on else None
+        if not lines:
+            return None
+        return {"fen": board.fen(), "lines": [_line_payload(l) for l in lines]}
 
     def _on_lines(self, board: chess.Board, lines: list[Line]) -> None:
         self._latest = (board.fen(), lines)

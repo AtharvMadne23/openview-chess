@@ -190,7 +190,10 @@ function render(s) {
   renderSelfButton();
   renderNotes();
   $("drill-btn").disabled = !s.mainLine.length;
-  if ($("engine-on").checked && engineReady) setLinesNote(s.gameOver ? "Game over" : "Thinking…");
+  if ($("engine-on").checked && engineReady) {
+    if (s.engineLines) onEngine(s.engineLines);   // analysed before: show it straight away
+    else setLinesNote(s.gameOver ? "Game over" : "Thinking…");
+  }
 }
 
 // Entering another opening lights the heading up yellow for a moment.
