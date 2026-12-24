@@ -58,9 +58,11 @@ the program.
 Books live in `books\` as `.ovbook` files: one standard format for every course, whatever it
 was made from (chapters, sections, and a move tree per section with the text attached to
 positions). It is described in [docs/ovbook-format.md](docs/ovbook-format.md). The app reads
-the files as they are; it never reads PDFs. **Books aren't included in this repository**: they're the content of published,
-copyrighted books and courses, so they're shared separately. Put the `.ovbook` files you
-receive into `books\`.
+the files as they are; it never reads PDFs. One book is
+included: **Sicilian (Accelerated Dragon)**, from a
+[Lichess study](https://lichess.org/study/XcjzDJRi) by Monnt, Dr_KaspEvil and
+Peng_Dehuai1898-1974. The others are the content of published, copyrighted books and
+courses, so they're shared separately. Put the `.ovbook` files you receive into `books\`.
 
 ## Project layout
 

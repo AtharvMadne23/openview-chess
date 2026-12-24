@@ -11,6 +11,8 @@ engine/*.exe
 
 # Copyrighted book content: converted books, their sources and conversion work files
 books/*.ovbook
+# ...except the Sicilian study, shared with its authors' permission
+!books/sicilian.ovbook
 books_src/
 work/
 
