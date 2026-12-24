@@ -37,6 +37,7 @@ top bar; sections are the tabs inside them.
 | `pages` | list of numbers | book pages it covers, may be empty |
 | `start` | number | how many moves of the main line lead to the position the section opens on |
 | `intro`, `outro` | rich text | before the first move / after the last |
+| `annotations` | list, optional | for phrases of the intro and outro, see below |
 | `moves` | list of nodes | the move tree from the initial position; may be empty for a text-only section |
 
 **Start.** When you open a section, or come back to it, the board goes to the position
@@ -60,6 +61,7 @@ and the other sections' lines leaving a position are listed in its Variations ta
 | `nag` | optional | `!`, `?`, `!?`, ... |
 | `before` | optional | rich text shown before the move |
 | `text` | optional | rich text shown after the move |
+| `annotations` | optional | for phrases of `before` and `text`, see below |
 | `page` | optional | book page where the move appears |
 | `diagram` | optional | the book's diagram number at this position |
 | `desc` | optional | the move as the source wrote it (e.g. descriptive `Kt-KB3`) |
@@ -74,6 +76,36 @@ Plain text with paragraphs separated by a blank line, plus:
 - `*emphasis*`
 - `[[label|e2e4 e7e5 g1f3]]`: a link to the position reached by those moves from the initial
   position (or `[[label|<FEN>]]` for a position outside the tree).
+
+## Annotations
+
+An annotation tells the board how to act out a phrase of the text when the reader clicks it, in the
+notation of `visual-concepts.md`. A book's annotations are in `annotations/<book id>.json`, in the
+folder beside `books`:
+
+```json
+{"format": "openview-annotations", "version": 1, "texts": {
+"bb227d66892e": [[24, 20, "ng4->Be3"], [51, 14, "Bf4? Nxd4"]]
+}}
+```
+
+- The key names a text: the first 12 hex digits of the SHA-1 of the moves to its position (UCI, separated
+  by spaces), a line break, and the text. Sections that share a comment share its annotations.
+- Each entry is where the phrase starts, how long it is, and what to show. The file quotes nothing
+  from the book. Without the book it does nothing, and annotations for a text that has changed are
+  left out.
+- The phrase must be plain words (not across a link or `*emphasis*`), and phrases can't overlap.
+- One phrase can hold several ideas, shown one click at a time: separate them with `next` or `or`.
+- It plays from the position its text is about: for `text` the one after the move, for `before` the
+  one before it, for `intro` the initial position, for `outro` the end of the main line. Start with
+  `jump` for any other position.
+- The app checks each one against the position and leaves out those that fail.
+  `python -m openview.annotations books/<id>.ovbook`, run in the app's folder, lists them.
+
+They are written as `phrase | note` lines in the workshop's `books_src/<id>/annotations.txt`;
+`python tools/convert/annotate.py build <id>` checks them and makes the file. A small course can also
+carry its own, in the `annotations` field of a section or node, as pairs of the phrase and the note:
+`[["attacking the bishop", "ng4->Be3"]]`.
 
 ## Making a course
 

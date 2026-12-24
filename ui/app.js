@@ -165,6 +165,7 @@ function faceSide(s) {
 function render(s) {
   if (s.empty) return;
   if (drill) return;   // the drill owns the board until you exit
+  stopActing();
   const sectionChanged = !state || state.section !== s.section || state.book !== s.book;
   state = s;
   cg.set({
@@ -241,7 +242,8 @@ function renderExplanation() {
 }
 
 // Book text markup: paragraphs split by blank lines, *emphasis*,
-// [[label|uci path]] = jump to that position, [[fig|FEN|caption]] = a small static board.
+// [[label|uci path]] = jump to that position, [[phrase|@n]] = the board can act it out (see
+// openview/annotations.py), [[fig|FEN|caption]] = a small static board.
 function richText(text, cls, plain) {
   return text.split(/\n\n+/).map((para) => {
     const figure = para.match(/^\[\[fig\|([^|\]]+)\|([^\]]*)\]\]$/);
@@ -253,6 +255,8 @@ function richText(text, cls, plain) {
       const link = part.match(/^\[\[([^|\]]+)\|([^\]]*)\]\]$/);
       if (link && plain) {
         p.append(el("b", "", link[1]));
+      } else if (link && link[2][0] === "@") {
+        p.append(actedPhrase(link[1], state.explanation.annotations[Number(link[2].slice(1))]));
       } else if (link) {
         const a = el("span", "mref", link[1]);
         a.title = "Show this position";
@@ -266,6 +270,46 @@ function richText(text, cls, plain) {
     }
     return p;
   });
+}
+
+// A phrase the board can act out, on a second board laid over the main one (explain-board.js).
+// Nothing plays until you click it. A phrase with several ideas has a dot for each, and every
+// click shows the next one. After the last, a click closes it, as do Esc, clicking the board
+// and moving on.
+let acting = null;       // the phrase on the board now
+function actedPhrase(text, annotation) {
+  const a = el("span", "act", text);
+  a.tabIndex = 0;
+  a.setAttribute("role", "button");
+  if (annotation.ideas > 1) {
+    const dots = el("span", "ideas");
+    for (let i = 0; i < annotation.ideas; i++) dots.append(el("i"));
+    a.append(dots);
+  }
+  a.onclick = (e) => {
+    if (acting !== a) {
+      stopActing();
+      acting = a;
+      a.classList.add("showing");
+      ExplainBoard.play(annotation, orientation);
+    } else if (!ExplainBoard.advance()) {
+      if (e.detail !== 2) stopActing();      // a double click shouldn't open and close it
+      return;
+    }
+    a.querySelector("i:not(.seen)")?.classList.add("seen");
+  };
+  a.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) a.onclick(e); }
+  };
+  return a;
+}
+
+function stopActing() {
+  if (!acting) return;
+  acting.classList.remove("showing");
+  acting.querySelectorAll(".seen").forEach((dot) => dot.classList.remove("seen"));
+  acting = null;
+  ExplainBoard.stop();
 }
 
 function figureBox(fen, caption) {
@@ -485,9 +529,11 @@ function fitBoard() {
   $("board").style.width = $("board").style.height = size + "px";
   document.documentElement.style.setProperty("--board-size", size + "px");
   cg?.redrawAll();
+  ExplainBoard.fit();
 }
 
 function flip() {
+  stopActing();
   orientation = orientation === "white" ? "black" : "white";
   cg.set({ orientation });
   $("evalbar").classList.toggle("flipped", orientation === "black");
@@ -608,6 +654,7 @@ function bindControls() {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $("section-tabs").scrollLeft += e.deltaY; e.preventDefault(); }
   }, { passive: false });
   window.addEventListener("resize", updateTabScroll);
+  $("explain-board").onclick = stopActing;
   $("first").onclick = home;
   $("prev").onclick = () => step(-1);
   $("next").onclick = () => step(1);
@@ -639,6 +686,7 @@ function bindControls() {
   document.addEventListener("keydown", (e) => {
     if (!$("drill-picker").hidden) { if (e.key === "Escape") closePicker(); return; }
     if (drill) { if (e.key === "Escape") exitDrill(); else if (e.key === "f") flip(); return; }
+    if (e.key === "Escape" && acting) return stopActing();
     if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
     const keys = {
       ArrowLeft: () => step(-1),
@@ -683,6 +731,7 @@ function closePicker() { $("drill-picker").hidden = true; }
 function startDrill(mode) {
   const data = openPicker.data;
   closePicker();
+  stopActing();
   clearTimeout(drillTimer);
   drill = { mode, data, color: mode === "side" ? data.side : null, ply: 0,
             hideUntil: -1, mistakes: 0, streak: 0, best: 0, done: false };

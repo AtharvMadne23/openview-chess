@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .annotations import add_annotations
+
 FORMAT_VERSION = 2   # tools/convert/ovbook.py writes this version
 
 
@@ -27,6 +29,7 @@ class Section:
         self.pages = data.get("pages", [])
         self.intro = data.get("intro", "")
         self.outro = data.get("outro", "")
+        self.annotations = data.get("annotations", [])   # for the intro and outro
         self.root = {"children": data.get("moves", [])}
         # Where the section opens: the position it's about, on its main line (see
         # docs/ovbook-format.md). Arriving in the section always lands here.
@@ -155,6 +158,8 @@ class Book:
 
 
 def load_library(folders: list[Path]) -> dict[str, Book]:
+    """The books in these folders, with their annotations from the `annotations` folder beside
+    each. Annotations for a book that isn't there are ignored."""
     books: dict[str, Book] = {}
     for folder in folders:
         for file in sorted(folder.glob("*.ovbook")):
@@ -164,4 +169,15 @@ def load_library(folders: list[Path]) -> dict[str, Book]:
                 print(f"skipping {file}: {exc}")
                 continue
             books[book.id] = book
+    for folder in folders:
+        for file in sorted((folder.parent / "annotations").glob("*.json")):
+            if file.stem not in books:
+                continue
+            try:
+                lost = add_annotations(books[file.stem], file)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                print(f"skipping {file}: {exc}")
+                continue
+            if lost:
+                print(f"{file}: {lost} annotated texts aren't in the book any more")
     return books

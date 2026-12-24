@@ -21,6 +21,7 @@ import threading
 import chess
 import webview
 
+from .annotations import board_after, find_position, node_texts, weave
 from .engine import BackgroundEvaluator, Engine, Line, LiveAnalysis
 from .library import Book, Section, load_library
 from .paths import app_dir, user_data_dir
@@ -580,16 +581,29 @@ class Api:
         nodes = section.nodes_along(path)
         out = {"intro": "" if path else section.intro, "outro": "",
                "before": "", "text": "", "inherited": "", "fromMove": "",
-               "page": None, "diagram": None, "offBook": len(nodes) < len(path)}
+               "page": None, "diagram": None, "offBook": len(nodes) < len(path),
+               "annotations": []}      # what the annotated phrases show on the board
+
+        def annotate(texts: dict, entries: list) -> None:
+            """Link the phrases that have an annotation. `texts` gives the text for a key of
+            `out` and the position it talks about."""
+            if entries:
+                out.update(weave(texts, entries, out["annotations"],
+                                 lambda t: find_position(t, section.book, self._books))[0])
+
+        if not path:
+            annotate({"intro": (section.intro, chess.Board())}, section.annotations)
         if path and len(nodes) == len(path):
             node = nodes[-1]
             out.update(before=node.get("before", ""), text=node.get("text", ""),
                        page=node.get("page"), diagram=node.get("diagram"))
+            annotate(node_texts(node, path[:-1]), node.get("annotations"))
             if path == section.main_line():
                 out["outro"] = section.outro
+                annotate({"outro": (section.outro, board_after(path))}, section.annotations)
         if not (out["intro"] or out["before"] or out["text"]):
             # Nothing said about this exact position: show the latest comment on the way here.
-            board = chess.Board()
+            board, said = chess.Board(), None
             for node in nodes:
                 move = chess.Move.from_uci(node["uci"])
                 label = (f"{board.fullmove_number}." if board.turn else
@@ -598,6 +612,9 @@ class Api:
                 if node.get("text"):
                     out["inherited"], out["fromMove"] = node["text"], label
                     out["page"] = node.get("page")
+                    said = node, board.copy()
+            if said:
+                annotate({"inherited": (said[0]["text"], said[1])}, said[0].get("annotations"))
         if out["page"]:
             out["bookPage"] = out["page"] - section.book.page_offset
         return out

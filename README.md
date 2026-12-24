@@ -11,6 +11,10 @@ with Stockfish running beside it.
 - **Read the book on the board.** Chapters and sections across the top; the text for the
   current position on the left; the main line and the book's variations on the right. Moves
   mentioned in the text are links that jump to that position.
+- **Explanations acted out.** Click a phrase with a dotted blue underline and the board shows
+  what it means: the pinned piece freezes, the attack lights up, the plan is played out. A
+  phrase with dots after it holds several ideas, one per click. The board goes back to the
+  position when you click again or move on.
 - **Engine.** Stockfish analyses the current position live (three lines, with an
   evaluation bar). Switch it off any time.
 - **Your own analysis.** Play a move the book doesn't cover and the Self-analysis button
@@ -74,6 +78,7 @@ openview/            Python side: the window, position model, books, engine, sav
 ui/                  the web UI (chessground board, panels, memorization mode)
 engine/              stockfish.exe goes here (setup downloads it)
 books/               put .ovbook files here
+annotations/         what the board acts out for each book (used only if you have the book)
 ```
 
 ## Credits

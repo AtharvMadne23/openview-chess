@@ -104,6 +104,14 @@ button:disabled { cursor: default; opacity: .5; }
 .mref { color: #9fc5ff; cursor: pointer; font-family: var(--font); font-size: 14px;
   background: #2b3442; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 .mref:hover { background: #3a4a60; }
+/* a phrase the board acts out when you click it; one dot per idea if it has several */
+.act { cursor: pointer; border-bottom: 2px dotted #4f8fc4; border-radius: 3px 3px 0 0;
+  transition: background-color .15s; }
+.act:hover, .act:focus-visible { background: rgba(79,143,196,.18); outline: none; }
+.act.showing { background: rgba(79,143,196,.4); border-bottom-style: solid; }
+.act .ideas { display: inline-flex; gap: 3px; margin: 0 3px 0 5px; vertical-align: middle; }
+.act .ideas i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #6ea8d8; }
+.act .ideas i.seen { background: #6ea8d8; }
 .fig { margin: 10px auto 16px; text-align: center; }
 .fig .mini { width: 200px; height: 200px; margin: 0 auto 6px; }
 .fig .cap { font: 12px var(--font); color: var(--muted); }
@@ -129,6 +137,20 @@ button:disabled { cursor: default; opacity: .5; }
 #evaltext { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px;
   font-weight: 700; bottom: 4px; color: #333; }
 #evaltext.top { bottom: auto; top: 4px; color: #ddd; }
+
+/* The board that acts out explanations (explain-board.js), over the main one. The blue frame
+   says this is a demonstration, not the position you're in. */
+#explain-board { position: absolute; z-index: 20; overflow: hidden; opacity: 0; pointer-events: none;
+  transition: opacity .2s; }
+#explain-board.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+#explain-board::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  box-shadow: inset 0 0 0 3px #4f8fc4; }
+#explain-board cg-container { isolation: isolate; }
+#explain-board cg-board { cursor: inherit; }
+#explain-board cg-board svg { position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: hidden; pointer-events: none; font-family: var(--font); }
+#explain-board .under { z-index: 1; }
+#explain-board .over { z-index: 3; }
 
 #controls { display: flex; gap: 6px; padding: 10px 0 4px 36px; align-items: center; }
 #controls .spacer { flex: 1; }
